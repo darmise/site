@@ -657,10 +657,17 @@ def main():
             print(f"\nSTOP: {e}", file=sys.stderr)
             sys.exit(3)
 
+    # la classifica si salva comunque, anche se in questo giro nessuna partita e' cambiata o letta
+    if standings:
+        if save_standings(standings, old):
+            print(f"Classifica salvata: {len(standings)} squadre (data/classifica.json).")
+        else:
+            print(f"Classifica letta: {len(standings)} squadre, invariata.")
+
     read_ok = [n for n, m in results.items() if m]
     if not read_ok:
         print("Nessuna partita letta: i file non vengono modificati.", file=sys.stderr)
-        sys.exit(0 if args.from_file else 1)
+        sys.exit(0 if (args.from_file or standings) else 1)
 
     # le giornate lette sostituiscono quelle vecchie; quelle non lette restano com'erano
     by_round = {m["round"]: m for m in old}
@@ -674,8 +681,7 @@ def main():
     changed = save_json("matches.json", matches)
     changed |= save_json("live.json", build_live(matches, load_json("live.json", {})))
     if standings:
-        changed |= save_standings(standings, matches)
-        print(f"Classifica: {len(standings)} squadre.")
+        changed |= save_standings(standings, matches)     # aggiorna il campo "round" con le partite appena lette
     elif not args.no_standings and not args.from_file:
         print("Classifica non letta: resta quella precedente.", file=sys.stderr)
 
