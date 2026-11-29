@@ -277,11 +277,36 @@ def parse_standings(html):
             rows.append(row)
         if len(rows) > len(best):
             best = rows
+    if not best:
+        best = _standings_from_blocks(soup)
     # posizione mancante: ordine di apparizione
     for i, r in enumerate(best, 1):
         if r.get("pos") is None:
             r["pos"] = i
     return best
+
+
+def _standings_from_blocks(soup):
+    """Piano B se la classifica non e' in una <table>: righe fatte di div/li, una squadra e almeno 7 numeri ciascuna.
+    Si accetta solo se i punti tornano (3 per vittoria + 1 per pareggio) nella maggior parte delle righe."""
+    rows, seen = [], set()
+    for el in soup.find_all(True):
+        names = el.select("[data-team-id], .team-name, a[href*='/Squadra']")
+        if len(names) != 1:
+            continue
+        nums = [_int(t) for t in re.findall(r"(?<![\w.])[-+]?\d+(?![\w.])", el.get_text(" ", strip=True))]
+        if len(nums) < 7 or len(nums) > 14:
+            continue
+        team = re.sub(r"\s+", " ", names[0].get_text(" ", strip=True))
+        if not team or team in seen:
+            continue
+        seen.add(team)
+        row = dict(zip(["pos", "pts", "played", "w", "d", "l", "gf", "ga"], nums))
+        row["team"] = team
+        _, row["logo"] = team_logo(el)
+        rows.append(row)
+    good = sum(1 for r in rows if r.get("pts") == 3 * (r.get("w") or 0) + (r.get("d") or 0))
+    return rows if rows and good * 2 >= len(rows) else []
 
 
 def read_standings(url, mode, page=None, session=None):
@@ -290,16 +315,34 @@ def read_standings(url, mode, page=None, session=None):
         if page is not None:
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
             try:
-                page.wait_for_selector("table tr td", timeout=WAIT_MS)
+                page.wait_for_load_state("networkidle", timeout=20000)     # la classifica arriva dopo, via script
             except Exception:
                 pass
-            html = page.content()
+            try:    # il contenuto compare dentro #ranking (o #last_match_ranking)
+                page.wait_for_function(
+                    "() => ['#ranking', '#last_match_ranking'].some(s => { const e = document.querySelector(s); return e && e.innerText.trim().length > 20; })",
+                    timeout=WAIT_MS)
+            except Exception:
+                pass
+            time.sleep(1)
+            html = "".join(page.inner_html(s) for s in ("#ranking", "#last_match_ranking") if page.query_selector(s)) or page.content()
         else:
             html = http(session, "GET", url).text
         rows = parse_standings(html)
         print(f"  classifica: pagina {url} -> {len(html)} caratteri, {html.lower().count('<table')} tabelle, {len(rows)} squadre riconosciute")
         if not rows:
             print("  classifica: NON RICONOSCIUTA, la pagina ricevuta e' salvata in debug/giornataclassifica.html", file=sys.stderr)
+            try:                                   # riassunto della struttura, utile per adattare la lettura
+                from bs4 import BeautifulSoup
+                s = BeautifulSoup(html, "html.parser")
+                print(f"  classifica: titolo pagina: {(s.title.get_text(strip=True) if s.title else '-')!r}", file=sys.stderr)
+                for t in s.find_all("table")[:6]:
+                    head = [th.get_text(' ', strip=True) for th in t.find_all("th")][:12]
+                    print(f"  classifica: <table class={t.get('class')} id={t.get('id')}> righe={len(t.find_all('tr'))} intestazioni={head}", file=sys.stderr)
+                kw = sorted({cl for el in s.find_all(True) for cl in (el.get('class') or []) if re.search(r'rank|class|stand|punt|team', cl, re.I)})[:25]
+                print(f"  classifica: classi con rank/class/team: {kw}", file=sys.stderr)
+            except Exception as e:                  # noqa: BLE001
+                print(f"  classifica: riassunto non disponibile ({e})", file=sys.stderr)
             save_debug_text("classifica", html, "classifica non riconosciuta; ")
         return rows
     except Exception as e:                              # noqa: BLE001
@@ -465,6 +508,7 @@ def read_rounds_browser(rounds, base_url, team, headless, hidden=False, standing
     """Come la versione precedente: Chromium con Playwright."""
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
     results, failed = {}, []
+    rk_html = {}
     with sync_playwright() as p:
         # hidden: browser normale CON finestra, ma posizionata fuori dallo schermo (nessuna modifica al browser)
         args = ["--window-position=-32000,-32000", "--window-size=1365,900"] if hidden else []
@@ -490,9 +534,32 @@ def read_rounds_browser(rounds, base_url, team, headless, hidden=False, standing
                 failed.append(n)
                 continue
             report(results, n, parse_round(page.inner_html("#last_match_results"), n, team))
+            if standings_out is not None:
+                try:        # accanto ai risultati il sito carica (via script) la classifica: #last_match_ranking
+                    page.wait_for_function(
+                        "() => { const e = document.querySelector('#last_match_ranking'); return e && e.innerText.trim().length > 0; }",
+                        timeout=8000)
+                except Exception:
+                    pass
+                try:
+                    rk_html[n] = page.inner_html("#last_match_ranking")
+                except Exception:
+                    rk_html[n] = ""
         if standings_url and standings_out is not None and not (failed and len(failed) == len(rounds)):
-            time.sleep(PAGE_DELAY_S)
-            standings_out.extend(read_standings(standings_url, "browser", page=page))
+            rows = []
+            # 1) dalla pagina dell'ultima giornata giocata (stessa pagina che stiamo gia' leggendo)
+            played_n = sorted((n for n, m in results.items() if m and m.get("status") == "played" and rk_html.get(n)), reverse=True)
+            for n in played_n + [k for k in sorted(rk_html, reverse=True) if k not in played_n and rk_html[k]]:
+                rows = parse_standings(rk_html[n])
+                print(f"  classifica: da #last_match_ranking della giornata {n}: {len(rk_html[n])} caratteri, {len(rows)} squadre")
+                if rows:
+                    break
+                save_debug_text("classifica", rk_html[n], "#last_match_ranking non riconosciuto; ")
+            # 2) altrimenti dalla scheda Classifica
+            if not rows:
+                time.sleep(PAGE_DELAY_S)
+                rows = read_standings(standings_url, "browser", page=page)
+            standings_out.extend(rows)
         ctx.close()
         browser.close()
     return results, failed
