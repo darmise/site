@@ -417,5 +417,133 @@
       "voteLabel": "6½",
       "comment": "La partita è vivace, il Tricarico scende in campo con cattiveria agonistica che spesso sfocia in qualche fallo di troppo. Ma l'arbitro è bravo a tenere in mano il match, gestendo i cartellini nella maniera migliore."
     }
+  },
+  "g4": {
+    "pagelle": [
+      {
+        "playerId": "p1",
+        "vote": 7,
+        "label": "Sicurezza",
+        "saves": 7,
+        "conceded": 0,
+        "comment": "Partita divertente anche per lui. Nonostante l'ampio divario degli avversari, arrivano diverse conclusioni e lui si fa trovar pronto con molte parate, alcune anche molto belle. Da sicurezza alla squadra ed è bravo a far in modo che i suoi compagni non perdano la concentrazione"
+      },
+      {
+        "playerId": "p3",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p4",
+        "vote": 7,
+        "label": "Sbloccato",
+        "goals": 3,
+        "tunnels": 0,
+        "comment": "È la partita giusta per far sbloccare Amato. Trova 3 gol, molto importanti per il morale. La partita era facile, ma lui ci mette impegno e concentrazione e viene premiato con la tripletta."
+      },
+      {
+        "playerId": "p5",
+        "vote": 7.25,
+        "voteLabel": "7+",
+        "label": "Volenteroso",
+        "goals": 2,
+        "tunnels": 0,
+        "comment": "Ha voglia e si vede. Doppietta di pregevole fattura. Si lamenta un po' con i compagni perché non sempre viene servito e forse ha ragione."
+      },
+      {
+        "playerId": "p6",
+        "vote": 6.75,
+        "voteLabel": "7−",
+        "label": "Croce e delizia",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "Gol fatto e fallo da rigore commesso. Per il resto partita solida e come sempre con diversi tiri dalla distanza"
+      },
+      {
+        "playerId": "p8",
+        "vote": 7,
+        "label": "Mentalizzato",
+        "goals": 2,
+        "tunnels": 0,
+        "comment": "2 gol fatti, è lui ad aprire le danze. Partita di sostanza fatta di dribbling, tiri, corse all'indietro e pressing fatto bene. Riesce a metterci energia anche in una partita in cui non c'è bisogno"
+      },
+      {
+        "playerId": "p9",
+        "vote": 7.25,
+        "voteLabel": "7+",
+        "label": "Bomber",
+        "goals": 4,
+        "tunnels": 0,
+        "comment": "Ci delizia mostrandoci tutti i suoi pezzi forti. Tiro dalla distanza, finta ubriacante e tocco sotto. Troppo forte per il livello"
+      },
+      {
+        "playerId": "p10",
+        "vote": 7,
+        "label": "Continuo",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "Ci mette lo zampino anche oggi. Solita partita di applicazione"
+      },
+      {
+        "playerId": "p11",
+        "vote": 6,
+        "label": "Assente giustificato",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Fa strano non trovare anche il suo nome sul tabellino. Appare molto più spento del solito. Scopriamo solo nel post partita che giocava con un infortunio alla caviglia e al ginocchio. Passa anche la notte al pronto soccorso per coliche renali. Giustificato"
+      },
+      {
+        "playerId": "p12",
+        "vote": 7.5,
+        "voteLabel": "7½",
+        "label": "Brillante",
+        "saves": 0,
+        "conceded": 3,
+        "comment": "MVP. Subisce 3 gol, ma ne evita molti di più. Al suo esordio assoluto, si prende la scena con parate di livello. Mostra anche personalità nel farsi sentire dalla difesa."
+      },
+      {
+        "playerId": "p13",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p14",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p15",
+        "vote": 7,
+        "label": "Equilibrato",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "Gol fatto, ma anche autogol. Tutto perfettamente equilibrato, come dovrebbe essere. Per il resto partita seria, e attenta. Si concede anche qualche inserimento in avanti"
+      },
+      {
+        "playerId": "s1",
+        "vote": 7,
+        "label": "Rilassato",
+        "comment": "Oggi serata tranquilla per il mister. Si impegna comunque per cercare di tenere alta l'attenzione"
+      }
+    ],
+    "title": "Goleada del Football Tricarico contro il Castelgrande",
+    "report": "Il Tricarico domina fin dai primi secondi, partita già chiusa dopo i primi 5 minuti, contro un Castelgrande apparso nettamente inferiore e in grave difficoltà a reggere il livello del campionato. Nonostante la difficoltà nel mantenere la concentrazione, dato l'ampio divario, i padroni di casa trovano 15 reti—con un passivo che poteva anche essere più pesante. Ottime prestazioni da parte di tutti, spicca la qualità di Dabraio e brilla il giovanissimo Naselli all'esordio assoluto tra i pali, che sfoggia diverse parate di qualità. Vittoria ottima per il morale e per prepararsi al meglio in vista della partita con la capolista della settimana prossima",
+    "referee": {
+      "vote": 6,
+      "comment": "Capisce dal primo istante che la partita avrà poco agonismo e lui ne segue il flusso. Cammina per il campo, fischia pochissimo e si sente pochissimo durante tutto il match. Rigore giusto."
+    },
+    "image": "assets/partite/g4.jpg"
   }
 }
