@@ -61,6 +61,15 @@ jobs:
         run: |
           python scripts/update_matches.py --mode browser --hidden --smart
 
+      - name: Salva la pagina ricevuta (solo per capire gli errori)
+        if: always() && steps.decide.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pagine-ricevute
+          path: debug/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Aggiorna i file per il foglio Google
         if: steps.decide.outputs.run == 'true'
         shell: powershell

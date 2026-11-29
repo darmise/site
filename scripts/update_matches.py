@@ -297,7 +297,9 @@ def read_standings(url, mode, page=None, session=None):
         else:
             html = http(session, "GET", url).text
         rows = parse_standings(html)
+        print(f"  classifica: pagina {url} -> {len(html)} caratteri, {html.lower().count('<table')} tabelle, {len(rows)} squadre riconosciute")
         if not rows:
+            print("  classifica: NON RICONOSCIUTA, la pagina ricevuta e' salvata in debug/giornataclassifica.html", file=sys.stderr)
             save_debug_text("classifica", html, "classifica non riconosciuta; ")
         return rows
     except Exception as e:                              # noqa: BLE001
