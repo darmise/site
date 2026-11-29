@@ -40,10 +40,12 @@
   // pagelle e articoli scritti a mano stanno in data/pagelle.json, agganciati all'id della partita.
   const mergePagelle = (matches, extra) => matches.map(m => Object.assign({ pagelle: [], title: '', report: '' }, m, (extra || {})[m.id] || {}));
   async function refreshData() {
-    const [matches, live, extra, manual] = await Promise.all([
+    const [matches, live, extra, manual, standings] = await Promise.all([
       getJSON('data/matches.json'), getJSON('data/live.json'),
-      getJSON('data/pagelle.json').catch(() => ({})), getJSON('data/manual.json').catch(() => [])
+      getJSON('data/pagelle.json').catch(() => ({})), getJSON('data/manual.json').catch(() => []),
+      getJSON('data/classifica.json').catch(() => null)
     ]);
+    S.standings = standings;
     // data/manual.json (facoltativo): partite scritte a mano, sovrascrivono quelle automatiche con lo stesso id
     const byId = new Map(matches.map(m => [m.id, m]));
     (manual || []).forEach(x => byId.set(x.id, Object.assign({}, byId.get(x.id) || {}, x)));
@@ -55,7 +57,7 @@
   const logo = src => `<span class="badge"><img class="tlogo" src="${esc(src || PLACEHOLDER)}" alt="" width="80" height="80"></span>`;
   document.addEventListener('error', e => {
     const i = e.target;
-    if (i && i.tagName === 'IMG' && i.classList.contains('tlogo') && !i.dataset.fb) { i.dataset.fb = '1'; i.src = PLACEHOLDER; }
+    if (i && i.tagName === 'IMG' && (i.classList.contains('tlogo') || i.classList.contains('st-logo')) && !i.dataset.fb) { i.dataset.fb = '1'; i.src = PLACEHOLDER; }
   }, true);
   const timeLabel = m => (m.timeKnown === false ? 'orario da definire' : 'ore ' + fmtTime(m.date));
 
@@ -112,7 +114,7 @@
     }).join('');
     $('#site-header').innerHTML = `
       <div class="wrap">
-        <a class="brand" href="index.html"><img class="logo" src="assets/logo.png" alt="" width="38" height="44"><b>${esc(S.config.teamName)}</b></a>
+        <a class="brand" href="index.html"><img class="logo" src="assets/logo.jpg" alt="" width="38" height="44"><b>${esc(S.config.teamName)}</b></a>
         <button class="burger" aria-label="Apri il menu" aria-expanded="false">☰</button>
         <nav class="nav" id="nav">${links}</nav>
       </div>`;
@@ -252,6 +254,32 @@
     if (next.date) startCountdown('next', 'cd', next.date);
   }
 
+  /* ---------- classifica generale (data/classifica.json, letta da Tuttocampo) ---------- */
+  function renderStandings() {
+    const sec = $('#standings-section'), el = $('#standings');
+    const st = S.standings, rows = st && Array.isArray(st.rows) ? st.rows.filter(r => r && r.team) : [];
+    if (!sec || !el) return;
+    if (!rows.length) { sec.hidden = true; return; }
+    const me = (S.config.teamName || '').trim().toLowerCase();
+    const n = v => (v === null || v === undefined || v === '' ? '–' : esc(v));
+    const dr = r => (r.gf == null || r.ga == null ? null : r.gf - r.ga);
+    const drTxt = r => { const d = dr(r); return d == null ? '–' : (d > 0 ? '+' : '') + d; };
+    const played = Math.max(0, ...rows.map(r => +r.played || 0));
+    $('#standings-note').textContent = played ? `dopo la ${played}ª giornata` : '';
+    el.innerHTML = `<div class="st-scroll"><table class="st-table">
+      <thead><tr><th class="c-pos" scope="col"><span title="Posizione">#</span></th><th class="c-team" scope="col">Squadra</th>
+        <th scope="col" title="Punti">Pt</th><th scope="col" title="Giocate">G</th><th class="opt" scope="col" title="Vinte">V</th>
+        <th class="opt" scope="col" title="Pareggiate">N</th><th class="opt" scope="col" title="Perse">P</th>
+        <th class="opt" scope="col" title="Gol fatti">GF</th><th class="opt" scope="col" title="Gol subiti">GS</th>
+        <th scope="col" title="Differenza reti">DR</th></tr></thead>
+      <tbody>${rows.map(r => `<tr${String(r.team).trim().toLowerCase() === me ? ' class="me"' : ''}>
+        <td class="c-pos">${n(r.pos)}</td>
+        <td class="c-team"><span class="st-club"><img class="st-logo" src="${esc(r.logo || PLACEHOLDER)}" alt="" width="24" height="24" loading="lazy"><span>${esc(r.team)}</span></span></td>
+        <td class="pt"><b>${n(r.pts)}</b></td><td>${n(r.played)}</td><td class="opt">${n(r.w)}</td><td class="opt">${n(r.d)}</td><td class="opt">${n(r.l)}</td>
+        <td class="opt">${n(r.gf)}</td><td class="opt">${n(r.ga)}</td><td>${drTxt(r)}</td></tr>`).join('')}</tbody></table></div>`;
+    sec.hidden = false;
+  }
+
   function renderAbout() {
     $('#about-text').textContent = S.config.about || '';
     const note = $('#fun-note');
@@ -274,10 +302,10 @@
   }
 
   function renderHome() {
-    renderAbout(); renderHero(); renderNext();
+    renderAbout(); renderHero(); renderNext(); renderStandings();
     // ogni minuto rilegge risultati e diretta, così la pagina si aggiorna senza ricaricarla
     setInterval(async () => {
-      try { await refreshData(); renderHero(); renderNext(); renderChrome(); } catch (e) { /* ignora */ }
+      try { await refreshData(); renderHero(); renderNext(); renderStandings(); renderChrome(); } catch (e) { /* ignora */ }
     }, 60000);
   }
 

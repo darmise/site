@@ -173,3 +173,10 @@ Il bot (`bot/telegram_bot.py`) ti guida a inserire le pagelle dal telefono e le 
 4. Avvio: `python bot/telegram_bot.py` (su Windows doppio clic su `bot/avvia-bot.bat`). Il bot risponde finché il programma resta acceso, quindi va bene il computer del runner. Non servono librerie da installare.
 Solo gli id elencati possono usarlo. `bot/.env` non va mai caricato su GitHub (è già nel `.gitignore`).
 Per provarlo senza toccare il sito: `python bot/telegram_bot.py --local data` salva soltanto in locale.
+
+
+## Classifica generale (home)
+Sotto «Prossima gara» la home mostra la classifica del girone, letta da Tuttocampo (pagina `.../GironeBPotenza/Classifica`) dallo stesso lavoro «Aggiorna risultati» che legge le partite, e salvata in `data/classifica.json`. La riga del Football Tricarico è evidenziata. Finché il file non esiste o è vuoto, la sezione resta nascosta.
+- Indirizzo diverso: in `data/config.json`, dentro `tuttocampo`, aggiungi `"standingsUrl": "https://..."`.
+- Prova a mano da una pagina salvata: `python scripts/update_matches.py --standings-file classifica.html` (stampa le squadre lette e scrive `data/classifica.json`).
+- Se la classifica non viene riconosciuta, i risultati si aggiornano comunque; la pagina ricevuta è salvata in `debug/giornataclassifica.html`.

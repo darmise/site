@@ -22,8 +22,9 @@
       const n = i + 1, m = byRound.get(n);
       const o = m && m.status === 'played' ? FC.outcome(m) : '';
       const has = !!(m && m.pagelle && m.pagelle.length);
-      const cls = ['rd', o ? 'o-' + o : '', has ? 'has' : '', !m || m.status !== 'played' ? 'future' : ''].filter(Boolean).join(' ');
-      const label = !m || m.status !== 'played' ? 'non ancora giocata' : (has ? 'pagelle disponibili' : 'pagelle in arrivo');
+      const future = !has && (!m || m.status !== 'played');   // con le pagelle pubblicate la giornata non è "futura", anche se il risultato non è ancora arrivato
+      const cls = ['rd', o ? 'o-' + o : '', has ? 'has' : '', future ? 'future' : ''].filter(Boolean).join(' ');
+      const label = future ? 'non ancora giocata' : (has ? 'pagelle disponibili' : 'pagelle in arrivo');
       return `<button type="button" class="${cls}" data-r="${n}" aria-pressed="${n === current}" aria-label="Giornata ${n}: ${label}"><b>${n}</b><i>${o || ''}</i></button>`;
     }).join('');
   }
@@ -41,7 +42,7 @@
         <div class="pg-team">${logo(m.awayLogo)}<b>${esc(m.away)}</b></div>
       </div>
       ${o ? `<span class="res res-${o}">${RES[o]}</span>` : ''}
-      ${!played ? `<p class="pg-note">Non ancora giocata${m.timeKnown === false ? '' : ': ore ' + esc(FC.fmtTime(m.date))}. Le pagelle arrivano a fine partita.</p>` : ''}
+      ${!played && !(m.pagelle && m.pagelle.length) ? `<p class="pg-note">Non ancora giocata${m.timeKnown === false ? '' : ': ore ' + esc(FC.fmtTime(m.date))}. Le pagelle arrivano a fine partita.</p>` : ''}
     </div>`;
   }
 

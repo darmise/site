@@ -12,8 +12,9 @@ on:
 permissions:
   contents: write
 
+# gruppo SUO: non aspetta il lavoro «Aggiorna risultati» (che gira sul tuo PC) e viceversa
 concurrency:
-  group: update-data
+  group: pagelle-foglio
   cancel-in-progress: false
 
 jobs:
@@ -51,6 +52,10 @@ jobs:
             echo "Nessuna novità."
           else
             git commit -m "Pagelle dal foglio Google"
-            git pull --rebase origin "$GITHUB_REF_NAME"
-            git push origin HEAD:"$GITHUB_REF_NAME"
+            # i risultati possono arrivare nello stesso momento: si riprova se il push trova novità
+            for i in 1 2 3 4; do
+              git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
+              echo "Push non riuscito (tentativo $i), riprovo..."; sleep 5
+            done
+            git diff --quiet origin/"$GITHUB_REF_NAME" HEAD -- data/pagelle.json || { echo "::error::Push non riuscito"; exit 1; }
           fi

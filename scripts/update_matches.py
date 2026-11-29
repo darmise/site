@@ -206,6 +206,120 @@ def parse_round(html, round_no, team):
     return None
 
 
+# ------------------------------------------------------------ classifica
+STANDINGS_URL = "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Classifica"
+# intestazioni riconosciute -> campo (si confrontano senza accenti e senza punti, in minuscolo)
+STANDINGS_COLS = {
+    "pt": "pts", "pti": "pts", "punti": "pts", "p.ti": "pts",
+    "g": "played", "pg": "played", "gio": "played", "giocate": "played",
+    "v": "w", "vinte": "w", "n": "d", "pa": "d", "pareggi": "d", "pareggiate": "d",
+    "p": "l", "perse": "l", "sconfitte": "l", "gf": "gf", "gs": "ga", "gol fatti": "gf", "gol subiti": "ga",
+}
+
+
+def _int(text):
+    m = re.search(r"-?\d+", (text or "").replace("\u2212", "-"))
+    return int(m.group()) if m else None
+
+
+def parse_standings(html):
+    """Classifica generale da una pagina/frammento di Tuttocampo: lista di righe oppure []."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    best = []
+    for table in soup.find_all("table"):
+        if "table-results" in (table.get("class") or []):
+            continue                                    # tabella dei risultati, non la classifica
+        trs = table.find_all("tr")
+        # colonne: dall'intestazione, se c'\u00e8; altrimenti ordine tipico Pos, Squadra, Pt, G, V, N, P, GF, GS
+        cols = {}
+        for tr in trs:
+            ths = tr.find_all("th")
+            if len(ths) >= 4:
+                for i, th in enumerate(ths):
+                    key = norm(th.get_text(" ")).replace(".", "").strip()
+                    if key in STANDINGS_COLS and STANDINGS_COLS[key] not in cols.values():
+                        cols[i] = STANDINGS_COLS[key]
+                break
+        rows = []
+        for tr in trs:
+            tds = tr.find_all("td")
+            if len(tds) < 4:
+                continue
+            name_el = tr.select_one(".team-name") or tr.select_one("td.team a") or tr.select_one("a[href*='/Squadra']")
+            team_td = name_el.find_parent("td") if name_el else None
+            if not name_el:
+                for td in tds:                          # prima cella con testo e senza numeri puri
+                    t = td.get_text(" ", strip=True)
+                    if t and not re.fullmatch(r"[-+\d\s.,/:]+", t):
+                        name_el, team_td = td, td
+                        break
+            if not name_el:
+                continue
+            team = re.sub(r"\s+", " ", name_el.get_text(" ", strip=True))
+            team_idx = tds.index(team_td) if team_td in tds else 1
+            row = {"pos": None, "team": team}
+            if cols:
+                for i, field in cols.items():
+                    if i < len(tds):
+                        row[field] = _int(tds[i].get_text(" ", strip=True))
+            else:
+                nums = [_int(td.get_text(" ", strip=True)) for i, td in enumerate(tds) if i != team_idx]
+                for field, v in zip(["pos", "pts", "played", "w", "d", "l", "gf", "ga"], nums):
+                    row[field] = v
+            if row.get("pos") is None:
+                pos_td = tds[0] if team_idx != 0 else None
+                row["pos"] = _int(pos_td.get_text(" ", strip=True)) if pos_td else None
+            if row.get("pts") is None:
+                continue
+            _, logo = team_logo(team_td) if team_td is not None else ("", "")
+            row["logo"] = logo
+            rows.append(row)
+        if len(rows) > len(best):
+            best = rows
+    # posizione mancante: ordine di apparizione
+    for i, r in enumerate(best, 1):
+        if r.get("pos") is None:
+            r["pos"] = i
+    return best
+
+
+def read_standings(url, mode, page=None, session=None):
+    """Legge la classifica. Mai bloccante: se qualcosa non va ritorna [] e il resto dei dati non cambia."""
+    try:
+        if page is not None:
+            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            try:
+                page.wait_for_selector("table tr td", timeout=WAIT_MS)
+            except Exception:
+                pass
+            html = page.content()
+        else:
+            html = http(session, "GET", url).text
+        rows = parse_standings(html)
+        if not rows:
+            save_debug_text("classifica", html, "classifica non riconosciuta; ")
+        return rows
+    except Exception as e:                              # noqa: BLE001
+        print(f"  classifica: NON LETTA ({type(e).__name__}: {e})", file=sys.stderr)
+        return []
+
+
+def save_standings(rows, matches):
+    """Scrive data/classifica.json solo se ci sono righe nuove e diverse."""
+    if not rows:
+        return False
+    old = load_json("classifica.json", {})
+    if old.get("rows") == rows:
+        return False
+    played_rounds = [m["round"] for m in matches if m.get("status") == "played" and m.get("round")]
+    return save_json("classifica.json", {
+        "updated": now_local().strftime("%Y-%m-%dT%H:%M"),
+        "round": max(played_rounds) if played_rounds else None,
+        "rows": rows,
+    })
+
+
 # ------------------------------------------------------------ quando girare
 def should_run(matches):
     """True se non ci sono ancora dati, o se siamo vicini a una partita (o è in corso)."""
@@ -345,7 +459,7 @@ def report(results, n, match):
 
 
 # ------------------------------------------------- lettura con il browser
-def read_rounds_browser(rounds, base_url, team, headless, hidden=False):
+def read_rounds_browser(rounds, base_url, team, headless, hidden=False, standings_url=None, standings_out=None):
     """Come la versione precedente: Chromium con Playwright."""
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
     results, failed = {}, []
@@ -374,6 +488,9 @@ def read_rounds_browser(rounds, base_url, team, headless, hidden=False):
                 failed.append(n)
                 continue
             report(results, n, parse_round(page.inner_html("#last_match_results"), n, team))
+        if standings_url and standings_out is not None and not (failed and len(failed) == len(rounds)):
+            time.sleep(PAGE_DELAY_S)
+            standings_out.extend(read_standings(standings_url, "browser", page=page))
         ctx.close()
         browser.close()
     return results, failed
@@ -424,6 +541,9 @@ def main():
                     help="solo con --mode browser: finestra normale ma fuori dallo schermo (non la vedi)")
     ap.add_argument("--smart", action="store_true",
                     help="legge solo la giornata del contatore e la successiva (poche richieste)")
+    ap.add_argument("--standings-url", default=STANDINGS_URL, help="pagina della classifica su Tuttocampo")
+    ap.add_argument("--standings-file", help="prova: legge la classifica da un file HTML salvato e scrive data/classifica.json")
+    ap.add_argument("--no-standings", action="store_true", help="non leggere la classifica")
     ap.add_argument("--from-file")
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--base-url", default=BASE_URL)
@@ -438,17 +558,32 @@ def main():
         print("true" if should_run(old) else "false")
         return
 
+    if args.standings_file:
+        rows = parse_standings(Path(args.standings_file).read_text(encoding="utf-8"))
+        print(f"Classifica: {len(rows)} squadre lette.")
+        for r in rows:
+            print(f"  {r['pos']:>2}. {r['team']:<28} Pt {r.get('pts')}  G {r.get('played')}  GF {r.get('gf')}  GS {r.get('ga')}")
+        if not rows:
+            sys.exit(1)
+        save_standings(rows, old)
+        return
+
     if args.from_file:
         html = Path(args.from_file).read_text(encoding="utf-8")
         results, failed = {args.round: parse_round(html, args.round, team)}, []
+        standings = []
     else:
+        standings = []
+        st_url = None if args.no_standings else (((config.get("tuttocampo") or {}).get("standingsUrl")) or args.standings_url)
         rounds = smart_rounds(old, total) if args.smart and not args.rounds else parse_range(args.rounds, total)
         print(f"Giornate da leggere: {', '.join(map(str, rounds))}")
         try:
             if args.mode == "browser":
-                results, failed = read_rounds_browser(rounds, args.base_url, team, args.headless, args.hidden)
+                results, failed = read_rounds_browser(rounds, args.base_url, team, args.headless, args.hidden, st_url, standings)
             else:
                 results, failed = read_rounds_requests(rounds, args.base_url, team, config.get("tuttocampo"))
+                if st_url and results:
+                    standings = read_standings(st_url, "requests", session=make_session())
         except EndpointMissing as e:
             print(f"\nSTOP: {e}", file=sys.stderr)
             sys.exit(3)
@@ -469,6 +604,11 @@ def main():
 
     changed = save_json("matches.json", matches)
     changed |= save_json("live.json", build_live(matches, load_json("live.json", {})))
+    if standings:
+        changed |= save_standings(standings, matches)
+        print(f"Classifica: {len(standings)} squadre.")
+    elif not args.no_standings and not args.from_file:
+        print("Classifica non letta: resta quella precedente.", file=sys.stderr)
 
     nxt = next((m for m in matches if m["status"] in ("live", "scheduled")), None)
     print(f"\nLette {len(read_ok)} giornate su {len(results) + len(failed)} richieste"

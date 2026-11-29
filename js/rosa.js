@@ -60,7 +60,7 @@
           ? stat('🧤', 'Parate', num(p.saves), NOTE.saves(num(p.saves))) + stat('🥅', 'Gol subiti', num(p.conceded), NOTE.conceded(num(p.conceded)))
           : stat('🕳️', 'Tunnel subiti', num(p.tunnels), NOTE.tunnels(num(p.tunnels))) + stat('⚽', 'Gol fatti', num(p.goals), NOTE.goals(num(p.goals))));
     const status = STATUS[p.status] ? `<p class="bk-status st-${esc(p.status)}">${STATUS[p.status]}${p.statusNote ? ' · ' + esc(p.statusNote) : ''}</p>` : '';
-    return `<article class="pl-card${staff ? ' is-staff' : ''}" data-role="${o.roleKey}">
+    return `<article class="pl-card has-art${staff ? ' is-staff' : ''}" data-role="${o.roleKey}">
       <div class="pl-flip" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(p.name)}: tocca per vedere le statistiche">
         <div class="pl-face pl-front">
           <div class="pl-photo">${big}${photo}<span class="pl-tag">${esc(o.tag)}</span></div>
@@ -98,7 +98,9 @@
     const team = norm(teamName);
     const P = players.map(p => ({ ...p, camels: num(p.camels), goals: num(p.goals), tunnels: num(p.tunnels), saves: num(p.saves), conceded: num(p.conceded), camelsChange: 0 }));
     const S = staff.map(s => ({ ...s, bestemmie: num(s.bestemmie), bestemmieChange: 0 }));
-    const played = (matches || []).filter(m => m.status === 'played').sort((a, b) => (a.round || 0) - (b.round || 0));
+    // conta ogni giornata giocata, e anche quelle con le pagelle già pubblicate: i voti non aspettano il risultato di Tuttocampo
+    // (il risultato serve solo allo staff: quando arriva si aggiorna da solo)
+    const played = (matches || []).filter(m => m.status === 'played' || (Array.isArray(m.pagelle) && m.pagelle.length)).sort((a, b) => (a.round || 0) - (b.round || 0));
     played.forEach(m => {
       const res = outcomeOf(m, team);
       if (res) S.forEach(s => {
@@ -190,7 +192,12 @@
       const im = e.target;
       if (im.tagName !== 'IMG' || !im.dataset.ph || im.dataset.failed) return;
       if (im.dataset.alt) { const n = im.dataset.alt; im.dataset.alt = ''; im.src = n; return; }   // .png non trovato: prova .jpg
-      im.dataset.failed = '1'; im.alt = ''; im.className = 'pl-img ph'; im.src = im.dataset.ph;
+      im.dataset.failed = '1'; im.alt = ''; im.className = 'pl-img ph'; im.closest('.pl-card').classList.remove('has-art'); im.src = im.dataset.ph;
+    }, true);
+    // scheda già completa di nome (immagine 3:4 con il nome dentro): niente numero, ruolo e nome sopra la foto
+    list.addEventListener('load', e => {
+      const im = e.target;
+      if (im.tagName === 'IMG' && im.classList.contains('real')) im.closest('.pl-card').classList.add('has-art');
     }, true);
     list.addEventListener('click', e => { const f = e.target.closest('.pl-flip'); if (f) flip(f); });
     list.addEventListener('keydown', e => {

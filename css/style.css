@@ -572,7 +572,7 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
 .rosa-group .section-head{margin-top:28px}
 .rosa-group .section-head .muted{font-weight:700}
 #rosa-list.single .rosa-group .section-head{display:none}
-.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
 
 /* scheda: davanti numero, ruolo e nome; dietro le statistiche */
 .pl-card{perspective:1100px}
@@ -599,6 +599,23 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
 .pl-card[data-role=CEN] .pl-tag{background:var(--blue);color:#fff}
 .pl-card[data-role=LAT] .pl-tag{background:var(--good);color:#fff}
 .pl-card[data-role=PIV] .pl-tag{background:var(--accent);color:#fff}
+/* scheda con immagine 3:4 che contiene già il nome: la foto riempie tutto il fronte */
+.pl-card.has-art .pl-flip{aspect-ratio:3/4;height:auto}
+.pl-card.has-art .pl-back{overflow:hidden}
+.pl-card.has-art .st-note{display:none}
+.pl-card.has-art .pl-back{gap:6px;padding:12px 12px 10px}
+.pl-card.has-art:not(.is-staff) .bk-stats{gap:5px;justify-content:flex-start}
+.pl-card.has-art:not(.is-staff) .st{padding:4px 9px}
+.pl-card.has-art:not(.is-staff) .st-ico{font-size:22px}
+.pl-card.has-art:not(.is-staff) .st-val{font-size:22px}
+.pl-card.has-art .bk-status{font-size:11px;line-height:1.25;padding:4px 8px}
+.pl-card.has-art.is-staff .st{padding:10px}
+.pl-card.has-art.is-staff .st-ico{font-size:34px}
+.pl-card.has-art.is-staff .st-val{font-size:38px}
+.pl-card.has-art .pl-front{background:transparent;border-color:transparent}
+.pl-card.has-art .pl-photo{aspect-ratio:3/4;background:none}
+.pl-card.has-art .pl-info{display:none}
+.pl-card.has-art .pl-img.real{object-position:50% 50%}
 .pl-info{padding:14px 16px 18px}
 .pl-name{font-size:26px;letter-spacing:0;line-height:1;margin:0;overflow-wrap:break-word}
 .pl-name small{display:block;font:600 15px var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:3px}
@@ -622,13 +639,22 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
 .bk-status.st-suspended{background:rgba(0,0,0,.45)}
 .bk-status.st-doubt{background:rgba(242,183,5,.35)}
 @media (max-width:640px){
-  .pl-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pl-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-inline:-6px}
   .pl-num{font-size:68px;right:8px;-webkit-text-stroke-width:1.5px}
   .pl-num.staff{font-size:40px}
   .pl-name{font-size:20px}
   .pl-info{padding:12px 12px 14px}
   .pl-tag{left:8px;bottom:8px;font-size:12px}
   .pl-back{padding:10px 9px 9px;gap:5px}
+  .pl-card.has-art .pl-back{padding:9px 8px 8px;gap:4px}
+  .pl-card.has-art:not(.is-staff) .bk-stats{gap:4px}
+  .pl-card.has-art:not(.is-staff) .st{padding:3px 7px;gap:6px}
+  .pl-card.has-art:not(.is-staff) .st-ico{font-size:18px;flex-basis:22px}
+  .pl-card.has-art:not(.is-staff) .st-val{font-size:18px}
+  .pl-card.has-art:not(.is-staff) .st-lab{font-size:10px}
+  .pl-card.has-art .bk-head b{font-size:14px}
+  .pl-card.has-art .bk-head span{font-size:11px}
+  .pl-card.has-art .bk-status{font-size:10px;padding:3px 6px}
   .bk-stats{gap:5px}
   .bk-head b{font-size:15px}
   .st{padding:5px 8px;gap:8px;align-items:center}
@@ -751,3 +777,26 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
   .rf-text{color:var(--muted);max-width:90ch;display:block}
 }
 .pg-role.pg-staff{background:#12c2d6;border-color:#12c2d6;color:#04222a}
+
+/* classifica in home */
+.standings{padding:6px 8px}
+.st-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.st-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.st-table th{font:700 12px var(--body);color:var(--muted);text-align:center;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.st-table td{text-align:center;padding:9px 6px;border-bottom:1px solid var(--line)}
+.st-table tbody tr:last-child td{border-bottom:0}
+.st-table .c-pos{width:38px;color:var(--muted);font-weight:700}
+.st-table .c-team{text-align:left;width:100%}
+.st-table th.c-team{text-align:left}
+.st-club{display:inline-flex;align-items:center;gap:10px;font-weight:600;min-width:0}
+.st-logo{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
+.st-table .pt b{font-size:16px}
+.st-table tr.me td{background:rgba(215,38,61,.10);font-weight:700}
+.st-table tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.st-table tr.me .c-pos{color:var(--accent)}
+@media (max-width:640px){
+  .st-table{font-size:14px}
+  .st-table .opt{display:none}
+  .st-table th,.st-table td{padding:9px 5px}
+  .st-club{gap:8px}
+}
