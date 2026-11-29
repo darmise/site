@@ -222,6 +222,18 @@ def _int(text):
     return int(m.group()) if m else None
 
 
+def _any_logo(td):
+    """Logo della squadra da qualunque immagine della cella (data-src, src, srcset), scartando segnaposto e immagini inline."""
+    for img in td.find_all("img"):
+        for attr in ("data-src", "data-original", "data-lazy-src", "src", "data-srcset", "srcset"):
+            u = (img.get(attr) or "").strip().split(" ")[0]
+            if u.startswith("//"):
+                u = "https:" + u
+            if u.startswith("http") and not re.search(r"default_team|placeholder|blank|spacer|\.gif$", u, re.I):
+                return u.replace("/Teams/40/", "/Teams/80/")
+    return ""
+
+
 def parse_standings(html):
     """Classifica generale da una pagina/frammento di Tuttocampo: lista di righe oppure [].
     Tuttocampo: <table class="table_ranking"> con intestazioni  [squadra] PT G V N P F S DR [forma]:
@@ -280,6 +292,7 @@ def parse_standings(html):
             if row.get("pts") is None:
                 continue
             _, row["logo"] = team_logo(team_td)
+            row["logo"] = row["logo"] or _any_logo(team_td)
             rows.append(row)
         if len(rows) > len(best):
             best = rows

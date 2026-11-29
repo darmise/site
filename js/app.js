@@ -270,6 +270,15 @@
     const n = v => (v === null || v === undefined || v === '' ? '–' : esc(v));
     const dr = r => (r.gf == null || r.ga == null ? null : r.gf - r.ga);
     const drTxt = r => { const d = dr(r); return d == null ? '–' : (d > 0 ? '+' : '') + d; };
+    // logo di riserva: quelli che già conosciamo dalle partite (per nome squadra)
+    const known = {};
+    (S.matches || []).forEach(m => { if (m.homeLogo) known[String(m.home).trim().toLowerCase()] = m.homeLogo; if (m.awayLogo) known[String(m.away).trim().toLowerCase()] = m.awayLogo; });
+    const logoOf = r => r.logo || known[String(r.team).trim().toLowerCase()] || PLACEHOLDER;
+    // zone: 1ª promossa direttamente, dalla 2ª alla 5ª spareggi (modificabile in config.json: standings.promotion / standings.playoff)
+    const cfg = S.config.standings || {};
+    const nPromo = Number.isFinite(+cfg.promotion) ? +cfg.promotion : 1, nPlay = Number.isFinite(+cfg.playoff) ? +cfg.playoff : 4;
+    const zone = r => { const p = +r.pos; return p >= 1 && p <= nPromo ? 'promo' : p > nPromo && p <= nPromo + nPlay ? 'play' : ''; };
+    const lastZone = nPromo + nPlay;
     const played = Math.max(0, ...rows.map(r => +r.played || 0));
     $('#standings-note').textContent = played ? `dopo la ${played}ª giornata` : '';
     el.innerHTML = `<div class="st-scroll"><table class="st-table">
@@ -278,11 +287,12 @@
         <th class="opt" scope="col" title="Pareggiate">N</th><th class="opt" scope="col" title="Perse">P</th>
         <th class="opt" scope="col" title="Gol fatti">GF</th><th class="opt" scope="col" title="Gol subiti">GS</th>
         <th scope="col" title="Differenza reti">DR</th></tr></thead>
-      <tbody>${rows.map(r => `<tr${String(r.team).trim().toLowerCase() === me ? ' class="me"' : ''}>
-        <td class="c-pos">${n(r.pos)}</td>
-        <td class="c-team"><span class="st-club"><img class="st-logo" src="${esc(r.logo || PLACEHOLDER)}" alt="" width="24" height="24" loading="lazy"><span>${esc(r.team)}</span></span></td>
-        <td class="pt"><b>${n(r.pts)}</b></td><td>${n(r.played)}</td><td class="opt">${n(r.w)}</td><td class="opt">${n(r.d)}</td><td class="opt">${n(r.l)}</td>
-        <td class="opt">${n(r.gf)}</td><td class="opt">${n(r.ga)}</td><td>${drTxt(r)}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${rows.map(r => `<tr class="${[String(r.team).trim().toLowerCase() === me ? 'me' : '', zone(r) ? 'z-' + zone(r) : '', +r.pos === lastZone ? 'z-end' : ''].filter(Boolean).join(' ')}">
+        <td class="c-pos"><span class="st-pos">${n(r.pos)}</span></td>
+        <td class="c-team"><span class="st-club"><span class="st-badge"><img class="st-logo" src="${esc(logoOf(r))}" alt="" width="30" height="30" loading="lazy"></span><span class="st-name">${esc(r.team)}</span></span></td>
+        <td class="pt"><b class="st-pts">${n(r.pts)}</b></td><td>${n(r.played)}</td><td class="opt">${n(r.w)}</td><td class="opt">${n(r.d)}</td><td class="opt">${n(r.l)}</td>
+        <td class="opt">${n(r.gf)}</td><td class="opt">${n(r.ga)}</td><td>${drTxt(r)}</td></tr>`).join('')}</tbody></table></div>
+      <ul class="st-legend">${nPromo ? `<li><i class="k-promo"></i>Promozione diretta${nPromo > 1 ? ` (1ª–${nPromo}ª)` : ' (1ª)'}</li>` : ''}${nPlay ? `<li><i class="k-play"></i>Spareggi (${nPromo + 1}ª–${lastZone}ª)</li>` : ''}</ul>`;
     sec.hidden = false;
   }
 

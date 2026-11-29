@@ -779,24 +779,64 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
 .pg-role.pg-staff{background:#12c2d6;border-color:#12c2d6;color:#04222a}
 
 /* classifica in home */
-.standings{padding:6px 8px}
+.standings{padding:4px 6px 8px;overflow:hidden}
 .st-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.st-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
-.st-table th{font:700 12px var(--body);color:var(--muted);text-align:center;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-.st-table td{text-align:center;padding:9px 6px;border-bottom:1px solid var(--line)}
-.st-table tbody tr:last-child td{border-bottom:0}
-.st-table .c-pos{width:38px;color:var(--muted);font-weight:700}
+.st-table{width:100%;border-collapse:separate;border-spacing:0 4px;font-variant-numeric:tabular-nums;font-size:15px}
+.st-table th{font:700 12px var(--body);color:var(--muted);text-align:center;padding:8px 6px;white-space:nowrap}
+.st-table td{text-align:center;padding:8px 6px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st-table td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+.st-table td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.st-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 94%,var(--muted))}
+.st-table tbody tr:hover td{background:color-mix(in srgb,var(--card) 88%,var(--blue))}
+.st-table .c-pos{width:46px;padding-left:10px}
 .st-table .c-team{text-align:left;width:100%}
 .st-table th.c-team{text-align:left}
-.st-club{display:inline-flex;align-items:center;gap:10px;font-weight:600;min-width:0}
-.st-logo{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
-.st-table .pt b{font-size:16px}
-.st-table tr.me td{background:rgba(215,38,61,.10);font-weight:700}
-.st-table tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
-.st-table tr.me .c-pos{color:var(--accent)}
+.st-pos{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:14px;color:var(--muted)}
+.st-club{display:inline-flex;align-items:center;gap:11px;font-weight:600;min-width:0}
+.st-badge{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.10),0 2px 4px rgba(0,0,0,.10)}
+.st-logo{width:26px;height:26px;object-fit:contain;display:block}
+.st-pts{display:inline-block;min-width:34px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--muted) 16%,transparent);font-size:16px;font-weight:800}
+/* la nostra squadra: fascia rosso-blu, bordo spesso, tutto in grassetto */
+.st-table tr.me td{background:color-mix(in srgb,var(--card) 80%,#d7263d);border-color:rgba(215,38,61,.55);font-weight:800;font-size:16px;padding-top:11px;padding-bottom:11px}
+.st-table tr.me:hover td{background:color-mix(in srgb,var(--card) 72%,#d7263d)}
+.st-table tr.me td:first-child{box-shadow:inset 6px 0 0 var(--accent)}
+.st-table tr.me td:last-child{box-shadow:inset -6px 0 0 var(--blue)}
+.st-table tr.me .st-badge{width:42px;height:42px;box-shadow:0 0 0 3px var(--accent),0 0 0 5px #fff,0 3px 8px rgba(0,0,0,.25)}
+.st-table tr.me .st-logo{width:30px;height:30px}
+.st-table tr.me .st-name{font-family:var(--display);font-size:21px;text-transform:uppercase;letter-spacing:.02em}
+.st-table tr.me .st-pos{background:var(--accent);color:#fff}
+.st-table tr.me .st-pts{background:var(--navy);color:#fff}
 @media (max-width:640px){
-  .st-table{font-size:14px}
+  .st-table{font-size:14px;border-spacing:0 3px}
   .st-table .opt{display:none}
-  .st-table th,.st-table td{padding:9px 5px}
+  .st-table th,.st-table td{padding:7px 4px}
+  .st-table .c-pos{width:38px;padding-left:6px}
   .st-club{gap:8px}
+  .st-badge{width:30px;height:30px}.st-logo{width:22px;height:22px}
+  .st-table tr.me .st-badge{width:34px;height:34px;box-shadow:0 0 0 2px var(--accent),0 0 0 4px #fff,0 2px 6px rgba(0,0,0,.25)}
+  .st-table tr.me .st-logo{width:25px;height:25px}
+  .st-table tr.me .st-name{font-size:17px;line-height:1.05}
+  .st-pts{min-width:28px;padding:2px 6px;font-size:15px}
 }
+
+/* zone: promozione diretta (verde) e spareggi (ambra) */
+.standings{--promo:#1f9d55;--play:#e8a100}
+.st-table tr.z-promo td{background:color-mix(in srgb,var(--card) 90%,var(--promo))}
+.st-table tr.z-play td{background:color-mix(in srgb,var(--card) 91%,var(--play))}
+.st-table tr.z-promo td:first-child{box-shadow:inset 5px 0 0 var(--promo)}
+.st-table tr.z-play td:first-child{box-shadow:inset 5px 0 0 var(--play)}
+.st-table tr.z-promo .st-pos{background:var(--promo);color:#fff}
+.st-table tr.z-play .st-pos{background:var(--play);color:#2b1d00}
+.st-table tr.z-end{position:relative}
+.st-table tr.z-end td{border-bottom:2px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
+/* la nostra squadra resta rosso-blu; la zona si legge dall'anello attorno alla posizione */
+.st-table tr.me.z-promo .st-pos{box-shadow:0 0 0 3px var(--promo)}
+.st-table tr.me.z-play .st-pos{box-shadow:0 0 0 3px var(--play)}
+.st-table tr.me.z-promo .st-pos,.st-table tr.me.z-play .st-pos{background:var(--accent);color:#fff}
+.st-legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:6px 8px 4px;padding:0;font-size:13px;color:var(--muted)}
+.st-legend li{display:inline-flex;align-items:center;gap:8px}
+.st-legend i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.st-legend .k-promo{background:var(--promo)}.st-legend .k-play{background:var(--play)}
+/* la riga della nostra squadra vince sempre sui colori di zona (stessa grafica rosso-blu) */
+.st-table tr.me.z-promo td,.st-table tr.me.z-play td{background:color-mix(in srgb,var(--card) 80%,#d7263d)}
+.st-table tr.me.z-promo td:first-child,.st-table tr.me.z-play td:first-child{box-shadow:inset 6px 0 0 var(--accent)}
