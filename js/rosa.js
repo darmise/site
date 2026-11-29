@@ -85,7 +85,7 @@
      Staff: vittoria -1, pareggio 0, sconfitta +6, per Allenatore x2, Vice allenatore x1,5 (o campo "peso"). Mai sotto zero. */
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/\s+/).filter(Boolean).join(' ');
   const roundAway = x => Math.sign(x) * Math.floor(Math.abs(x) + 0.5);
-  const STAFF_BASE = { V: -1, N: 0, P: 6 };   // vittoria: scendono di poco, pareggio: nulla, sconfitta: salgono
+  const STAFF_BASE = { V: -2, N: 0, P: 6 };   // vittoria: scendono di poco, pareggio: nulla, sconfitta: salgono
   const STAFF_W = { 'allenatore': 2, 'vice allenatore': 1.5 };
   function outcomeOf(m, team) {
     if (m.homeScore == null || m.awayScore == null) return '';

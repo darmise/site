@@ -223,7 +223,9 @@ def _int(text):
 
 
 def parse_standings(html):
-    """Classifica generale da una pagina/frammento di Tuttocampo: lista di righe oppure []."""
+    """Classifica generale da una pagina/frammento di Tuttocampo: lista di righe oppure [].
+    Tuttocampo: <table class="table_ranking"> con intestazioni  [squadra] PT G V N P F S DR [forma]:
+    i numeri stanno nelle celle subito dopo quella della squadra, nello stesso ordine delle intestazioni."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
     best = []
@@ -231,49 +233,53 @@ def parse_standings(html):
         if "table-results" in (table.get("class") or []):
             continue                                    # tabella dei risultati, non la classifica
         trs = table.find_all("tr")
-        # colonne: dall'intestazione, se c'\u00e8; altrimenti ordine tipico Pos, Squadra, Pt, G, V, N, P, GF, GS
-        cols = {}
+        seq = []                                        # campi nell'ordine delle intestazioni numeriche
         for tr in trs:
             ths = tr.find_all("th")
             if len(ths) >= 4:
-                for i, th in enumerate(ths):
+                for th in ths:
                     key = norm(th.get_text(" ")).replace(".", "").strip()
-                    if key in STANDINGS_COLS and STANDINGS_COLS[key] not in cols.values():
-                        cols[i] = STANDINGS_COLS[key]
+                    if key in STANDINGS_COLS:
+                        seq.append(STANDINGS_COLS[key])
+                    elif key == "dr":
+                        seq.append("dr")
+                    elif key in ("f", "s"):             # Tuttocampo: F = gol fatti, S = gol subiti
+                        seq.append("gf" if key == "f" else "ga")
                 break
+        if not seq:
+            seq = ["pts", "played", "w", "d", "l", "gf", "ga", "dr"]
         rows = []
         for tr in trs:
             tds = tr.find_all("td")
             if len(tds) < 4:
                 continue
-            name_el = tr.select_one(".team-name") or tr.select_one("td.team a") or tr.select_one("a[href*='/Squadra']")
-            team_td = name_el.find_parent("td") if name_el else None
-            if not name_el:
+            team_td = (tr.select_one("td.team") or tr.select_one("td:has(img.team_logo)")
+                       or tr.select_one("td:has(a[href*='/Squadra'])") or tr.select_one("td:has(.team-name)"))
+            if team_td is None:
                 for td in tds:                          # prima cella con testo e senza numeri puri
                     t = td.get_text(" ", strip=True)
                     if t and not re.fullmatch(r"[-+\d\s.,/:]+", t):
-                        name_el, team_td = td, td
+                        team_td = td
                         break
-            if not name_el:
+            if team_td is None or team_td not in tds:
                 continue
+            name_el = team_td.select_one(".team-name") or team_td.select_one("a[href*='/Squadra']") or team_td
             team = re.sub(r"\s+", " ", name_el.get_text(" ", strip=True))
-            team_idx = tds.index(team_td) if team_td in tds else 1
+            team = re.sub(r"^\d+\s+", "", team)       # senza eventuale numero di posizione davanti
+            if not team:
+                continue
+            idx = tds.index(team_td)
             row = {"pos": None, "team": team}
-            if cols:
-                for i, field in cols.items():
-                    if i < len(tds):
-                        row[field] = _int(tds[i].get_text(" ", strip=True))
-            else:
-                nums = [_int(td.get_text(" ", strip=True)) for i, td in enumerate(tds) if i != team_idx]
-                for field, v in zip(["pos", "pts", "played", "w", "d", "l", "gf", "ga"], nums):
-                    row[field] = v
-            if row.get("pos") is None:
-                pos_td = tds[0] if team_idx != 0 else None
-                row["pos"] = _int(pos_td.get_text(" ", strip=True)) if pos_td else None
+            for k, field in enumerate(seq):
+                j = idx + 1 + k
+                if j < len(tds) and field != "dr":
+                    row[field] = _int(tds[j].get_text(" ", strip=True))
+            pos_td = tds[0] if idx > 0 else None
+            if pos_td is not None:
+                row["pos"] = _int(pos_td.get_text(" ", strip=True))
             if row.get("pts") is None:
                 continue
-            _, logo = team_logo(team_td) if team_td is not None else ("", "")
-            row["logo"] = logo
+            _, row["logo"] = team_logo(team_td)
             rows.append(row)
         if len(rows) > len(best):
             best = rows
