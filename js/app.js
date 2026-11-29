@@ -57,6 +57,12 @@
   const logo = src => `<span class="badge"><img class="tlogo" src="${esc(src || PLACEHOLDER)}" alt="" width="80" height="80"></span>`;
   document.addEventListener('error', e => {
     const i = e.target;
+    if (i && i.tagName === 'IMG' && i.classList.contains('logo')) {   // logo del sito: logo.png, poi logo.jpg, poi logo.svg
+      const order = ['assets/logo.png', 'assets/logo.jpg', 'assets/logo.svg'];
+      const cur = order.findIndex(s => (i.getAttribute('src') || '').split('?')[0] === s);
+      if (cur >= 0 && cur < order.length - 1) i.src = order[cur + 1];
+      return;
+    }
     if (i && i.tagName === 'IMG' && (i.classList.contains('tlogo') || i.classList.contains('st-logo')) && !i.dataset.fb) { i.dataset.fb = '1'; i.src = PLACEHOLDER; }
   }, true);
   const timeLabel = m => (m.timeKnown === false ? 'orario da definire' : 'ore ' + fmtTime(m.date));
@@ -114,7 +120,7 @@
     }).join('');
     $('#site-header').innerHTML = `
       <div class="wrap">
-        <a class="brand" href="index.html"><img class="logo" src="assets/logo.jpg" alt="" width="38" height="44"><b>${esc(S.config.teamName)}</b></a>
+        <a class="brand" href="index.html"><img class="logo" src="assets/logo.png" alt="" width="38" height="44"><b>${esc(S.config.teamName)}</b></a>
         <button class="burger" aria-label="Apri il menu" aria-expanded="false">☰</button>
         <nav class="nav" id="nav">${links}</nav>
       </div>`;
