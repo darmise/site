@@ -63,6 +63,11 @@
       if (cur >= 0 && cur < order.length - 1) i.src = order[cur + 1];
       return;
     }
+    if (i && i.tagName === 'IMG' && i.classList.contains('st-logo') && !i.dataset.alt) {   // prima prova l'altra misura del logo (80 <-> 40)
+      const s = i.getAttribute('src') || '';
+      const alt = s.includes('/Teams/80/') ? s.replace('/Teams/80/', '/Teams/40/') : s.includes('/Teams/40/') ? s.replace('/Teams/40/', '/Teams/80/') : '';
+      if (alt) { i.dataset.alt = '1'; i.src = alt; return; }
+    }
     if (i && i.tagName === 'IMG' && (i.classList.contains('tlogo') || i.classList.contains('st-logo')) && !i.dataset.fb) { i.dataset.fb = '1'; i.src = PLACEHOLDER; }
   }, true);
   const timeLabel = m => (m.timeKnown === false ? 'orario da definire' : 'ore ' + fmtTime(m.date));
@@ -292,7 +297,7 @@
         <td class="c-team"><span class="st-club"><span class="st-badge"><img class="st-logo" src="${esc(logoOf(r))}" alt="" width="30" height="30" loading="lazy"></span><span class="st-name">${esc(r.team)}</span></span></td>
         <td class="pt"><b class="st-pts">${n(r.pts)}</b></td><td>${n(r.played)}</td><td class="opt">${n(r.w)}</td><td class="opt">${n(r.d)}</td><td class="opt">${n(r.l)}</td>
         <td class="opt">${n(r.gf)}</td><td class="opt">${n(r.ga)}</td><td>${drTxt(r)}</td></tr>`).join('')}</tbody></table></div>
-      <ul class="st-legend">${nPromo ? `<li><i class="k-promo"></i>Promozione diretta${nPromo > 1 ? ` (1ª–${nPromo}ª)` : ' (1ª)'}</li>` : ''}${nPlay ? `<li><i class="k-play"></i>Spareggi (${nPromo + 1}ª–${lastZone}ª)</li>` : ''}</ul>`;
+      <ul class="st-legend">${nPromo ? `<li><i class="k-promo"></i>Promozione diretta${nPromo > 1 ? ` (1ª–${nPromo}ª)` : ' (1ª)'}</li>` : ''}${nPlay ? `<li><i class="k-play"></i>Playoff (${nPromo + 1}ª–${lastZone}ª)</li>` : ''}</ul>`;
     sec.hidden = false;
   }
 
