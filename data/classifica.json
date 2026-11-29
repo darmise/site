@@ -1,0 +1,150 @@
+{
+  "updated": "2026-11-29T15:35",
+  "round": 4,
+  "rows": [
+    {
+      "pos": 1,
+      "team": "Sporting Lavello",
+      "pts": 10,
+      "played": 4,
+      "w": 3,
+      "d": 1,
+      "l": 0,
+      "gf": 32,
+      "ga": 7,
+      "logo": ""
+    },
+    {
+      "pos": 2,
+      "team": "FC Banzi",
+      "pts": 10,
+      "played": 4,
+      "w": 3,
+      "d": 1,
+      "l": 0,
+      "gf": 26,
+      "ga": 13,
+      "logo": ""
+    },
+    {
+      "pos": 3,
+      "team": "Futsal San Fele",
+      "pts": 10,
+      "played": 4,
+      "w": 3,
+      "d": 1,
+      "l": 0,
+      "gf": 20,
+      "ga": 10,
+      "logo": ""
+    },
+    {
+      "pos": 4,
+      "team": "Sporting Abriola",
+      "pts": 10,
+      "played": 4,
+      "w": 3,
+      "d": 1,
+      "l": 0,
+      "gf": 14,
+      "ga": 7,
+      "logo": ""
+    },
+    {
+      "pos": 5,
+      "team": "Boys Valleverde Academy",
+      "pts": 7,
+      "played": 4,
+      "w": 2,
+      "d": 1,
+      "l": 1,
+      "gf": 13,
+      "ga": 16,
+      "logo": ""
+    },
+    {
+      "pos": 6,
+      "team": "Football Tricarico",
+      "pts": 6,
+      "played": 4,
+      "w": 2,
+      "d": 0,
+      "l": 2,
+      "gf": 24,
+      "ga": 12,
+      "logo": ""
+    },
+    {
+      "pos": 7,
+      "team": "Atletico Ruoti",
+      "pts": 4,
+      "played": 4,
+      "w": 1,
+      "d": 1,
+      "l": 2,
+      "gf": 19,
+      "ga": 14,
+      "logo": ""
+    },
+    {
+      "pos": 8,
+      "team": "Muro Wolves",
+      "pts": 4,
+      "played": 4,
+      "w": 1,
+      "d": 1,
+      "l": 2,
+      "gf": 17,
+      "ga": 14,
+      "logo": ""
+    },
+    {
+      "pos": 9,
+      "team": "Montepeloso",
+      "pts": 4,
+      "played": 4,
+      "w": 1,
+      "d": 1,
+      "l": 2,
+      "gf": 13,
+      "ga": 19,
+      "logo": ""
+    },
+    {
+      "pos": 10,
+      "team": "Potenza Sport Club 1919",
+      "pts": 3,
+      "played": 4,
+      "w": 1,
+      "d": 0,
+      "l": 3,
+      "gf": 16,
+      "ga": 29,
+      "logo": ""
+    },
+    {
+      "pos": 11,
+      "team": "Doria Lagopesole 1951",
+      "pts": 0,
+      "played": 4,
+      "w": 0,
+      "d": 0,
+      "l": 4,
+      "gf": 8,
+      "ga": 22,
+      "logo": ""
+    },
+    {
+      "pos": 12,
+      "team": "Nova Castelgrande",
+      "pts": 0,
+      "played": 4,
+      "w": 0,
+      "d": 0,
+      "l": 4,
+      "gf": 9,
+      "ga": 48,
+      "logo": ""
+    }
+  ]
+}
