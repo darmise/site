@@ -222,6 +222,9 @@ def _int(text):
     return int(m.group()) if m else None
 
 
+LOGO_MISSES = []     # (squadra, immagine grezza) per il log
+
+
 def _any_logo(td):
     """Logo della squadra da qualunque immagine della cella (data-src, src, srcset), scartando segnaposto e immagini inline."""
     for img in td.find_all("img"):
@@ -231,6 +234,9 @@ def _any_logo(td):
                 u = "https:" + u
             if u.startswith("http") and not re.search(r"default_team|placeholder|blank|spacer|\.gif$", u, re.I):
                 return u.replace("/Teams/40/", "/Teams/80/")
+    m = re.search(r"https?://[^\s\"')]+/Teams/[^\s\"')]+", str(td))      # ultimo tentativo: un indirizzo /Teams/ ovunque nella cella
+    if m and not re.search(r"default_team|placeholder", m.group(), re.I):
+        return m.group().replace("/Teams/40/", "/Teams/80/")
     return ""
 
 
@@ -293,6 +299,9 @@ def parse_standings(html):
                 continue
             _, row["logo"] = team_logo(team_td)
             row["logo"] = row["logo"] or _any_logo(team_td)
+            if not row["logo"]:
+                img = team_td.find("img")
+                LOGO_MISSES.append((team, str(img)[:300] if img else "nessuna <img> nella cella"))
             rows.append(row)
         if len(rows) > len(best):
             best = rows
@@ -369,11 +378,25 @@ def read_standings(url, mode, page=None, session=None):
         return []
 
 
+def report_logos(rows):
+    """Nel log: quante squadre hanno il logo e, per le altre, cosa c'era nella pagina."""
+    miss = {t: raw for t, raw in LOGO_MISSES}
+    LOGO_MISSES.clear()
+    print(f"  classifica: loghi trovati {sum(1 for r in rows if r.get('logo'))} su {len(rows)}")
+    for r in rows:
+        if not r.get("logo"):
+            print(f"  classifica: senza logo -> {r['team']}: {miss.get(r['team'], '?')}")
+
+
 def save_standings(rows, matches):
     """Scrive data/classifica.json solo se ci sono righe nuove e diverse."""
     if not rows:
         return False
     old = load_json("classifica.json", {})
+    prev = {r.get("team"): r.get("logo") for r in old.get("rows", []) if r.get("logo")}
+    for r in rows:                                      # un logo già trovato in passato non si perde
+        if not r.get("logo") and prev.get(r["team"]):
+            r["logo"] = prev[r["team"]]
     if old.get("rows") == rows:
         return False
     played_rounds = [m["round"] for m in matches if m.get("status") == "played" and m.get("round")]
@@ -678,6 +701,7 @@ def main():
 
     # la classifica si salva comunque, anche se in questo giro nessuna partita e' cambiata o letta
     if standings:
+        report_logos(standings)
         if save_standings(standings, old):
             print(f"Classifica salvata: {len(standings)} squadre (data/classifica.json).")
         else:

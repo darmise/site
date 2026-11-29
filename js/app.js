@@ -46,6 +46,7 @@
       getJSON('data/classifica.json').catch(() => null)
     ]);
     S.standings = standings;
+    S.logoOverrides = await getJSON('data/loghi.json').catch(() => ({}));   // loghi scelti a mano: nome squadra -> indirizzo
     // data/manual.json (facoltativo): partite scritte a mano, sovrascrivono quelle automatiche con lo stesso id
     const byId = new Map(matches.map(m => [m.id, m]));
     (manual || []).forEach(x => byId.set(x.id, Object.assign({}, byId.get(x.id) || {}, x)));
@@ -278,7 +279,9 @@
     // logo di riserva: quelli che già conosciamo dalle partite (per nome squadra)
     const known = {};
     (S.matches || []).forEach(m => { if (m.homeLogo) known[String(m.home).trim().toLowerCase()] = m.homeLogo; if (m.awayLogo) known[String(m.away).trim().toLowerCase()] = m.awayLogo; });
-    const logoOf = r => r.logo || known[String(r.team).trim().toLowerCase()] || PLACEHOLDER;
+    const manual = {};
+    Object.entries(S.logoOverrides || {}).forEach(([k, v]) => { if (v && !k.startsWith('_')) manual[k.trim().toLowerCase()] = v; });
+    const logoOf = r => manual[String(r.team).trim().toLowerCase()] || r.logo || known[String(r.team).trim().toLowerCase()] || PLACEHOLDER;
     // zone: 1ª promossa direttamente, dalla 2ª alla 5ª spareggi (modificabile in config.json: standings.promotion / standings.playoff)
     const cfg = S.config.standings || {};
     const nPromo = Number.isFinite(+cfg.promotion) ? +cfg.promotion : 1, nPlay = Number.isFinite(+cfg.playoff) ? +cfg.playoff : 4;
