@@ -19,6 +19,11 @@
       "ico": "📝",
       "t": "Pagelle",
       "d": "I voti della redazione, partita per partita."
+    },
+    {
+      "ico": "👥",
+      "t": "Community",
+      "d": "Pronostici, commenti e gioco Chi è?"
     }
   ],
   "totalRounds": 22,
