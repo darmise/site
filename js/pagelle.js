@@ -116,34 +116,55 @@
   }
 
   /* ---------- commenti dei tifosi (approvati da te nel foglio Community) ---------- */
-  const cdate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
   async function comments(n) {
     const box = $('#pg-comments'); if (!box) return;
-    const r = await window.CM.get({ action: 'comments', round: n });
+    const CM = window.CM, r = await CM.get({ action: 'comments', round: n });
     const now = $('#pg-comments');
     if (!now || now.dataset.round !== String(n)) return;           // nel frattempo l'utente ha cambiato giornata
-    const list = r.ok ? r.comments : [];
-    now.innerHTML = `<h3>Commenti dei tifosi</h3>
-      ${r.ok ? (list.length ? `<ul class="cmt-list">${list.map(x => `<li class="cmt-item"><header><b>${esc(x.nick)}</b><span>${esc(cdate(x.date))}</span></header><p>${esc(x.text)}</p></li>`).join('')}</ul>`
-        : '<p class="muted">Nessun commento: scrivi tu il primo!</p>') : '<p class="muted">I commenti non sono disponibili al momento.</p>'}
-      <form class="cmt-form" id="cmt-form" autocomplete="off">
-        <input id="cmt-nick" maxlength="20" placeholder="Il tuo nickname" aria-label="Il tuo nickname" value="${esc(window.CM.nick())}" required>
-        <textarea id="cmt-text" maxlength="400" placeholder="Cosa ne pensi di questa partita?" aria-label="Il tuo commento" required></textarea>
-        <input class="hp" id="cmt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="cmt-foot"><span class="cmt-count" id="cmt-count">0/400</span><button class="btn" type="submit" id="cmt-send">Invia il commento</button></div>
+    const all = r.ok ? r.comments : [], pending = [], SHOW = 8;
+    let expanded = false;
+    const item = (x, mine, wait) => `<li class="cmt-item${wait ? ' wait' : ''}">${CM.avatar(x.nick)}
+      <div class="cmt-body"><header><b>${esc(x.nick)}</b>${mine ? '<span class="cmt-me">Tu</span>' : ''}<time>${wait ? 'ora' : esc(CM.ago(x.date))}</time></header>
+      <p>${esc(x.text)}</p>${wait ? '<small>In attesa di approvazione: per ora lo vedi solo tu.</small>' : ''}</div></li>`;
+    function paint() {
+      const me = CM.nick().trim().toLowerCase(), shown = expanded ? all : all.slice(-SHOW);
+      $('#cmt-list').innerHTML = (r.ok ? (all.length || pending.length ? '' : '<li class="cmt-empty">💬<span>Ancora nessun commento: scrivi tu il primo!</span></li>')
+        : '<li class="cmt-empty">Qui i commenti non sono disponibili al momento.</li>')
+        + (all.length > SHOW && !expanded ? `<li class="cmt-more"><button type="button" class="pr-link" id="cmt-more">Mostra i ${all.length - SHOW} commenti precedenti</button></li>` : '')
+        + shown.map(x => item(x, x.nick.trim().toLowerCase() === me)).join('') + pending.map(x => item(x, true, true)).join('');
+      const mb = $('#cmt-more'); if (mb) mb.addEventListener('click', () => { expanded = true; paint(); });
+    }
+    now.innerHTML = `<h3>Commenti dei tifosi ${all.length ? `<span class="cmt-n">${all.length}</span>` : ''}</h3>
+      <ul class="cmt-list" id="cmt-list"></ul>
+      <form class="cmt-composer" id="cmt-form" autocomplete="off">
+        <div id="cmt-who"></div>
+        <textarea id="cmt-text" maxlength="400" rows="3" placeholder="Cosa ne pensi di questa partita?" aria-label="Il tuo commento" required></textarea>
+        <input class="hp" id="cmt-hp" name="cmt-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cmt-bar" aria-hidden="true"><i id="cmt-fill"></i></div>
+        <div class="cmt-foot"><span class="cmt-count" id="cmt-count">400 caratteri</span><button class="btn" type="submit" id="cmt-send">Pubblica il commento</button></div>
         <p class="cm-msg" id="cmt-msg" aria-live="polite"></p>
-        <p class="muted">Niente link né insulti. I commenti compaiono dopo l'approvazione. <button type="button" class="pr-link" id="cmt-restore">Ho già un codice</button></p>
+        <p class="cmt-rules">Rispetta tutti: niente link né insulti. Prima di comparire, ogni commento viene letto e approvato.</p>
       </form>`;
-    const ta = $('#cmt-text'); ta.addEventListener('input', () => { $('#cmt-count').textContent = ta.value.length + '/400'; });
-    $('#cmt-restore').addEventListener('click', async () => { const nk = await window.CM.restore(); if (nk) $('#cmt-nick').value = nk; });
+    paint();
+    const t0 = Date.now(), who = CM.who($('#cmt-who'), 'Scrivi come'), ta = $('#cmt-text');
+    $('#cmt-who').addEventListener('cm:profile', paint);              // dopo «Ho già un codice» il "Tu" si aggiorna
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 260) + 'px';
+      const l = ta.value.length; $('#cmt-count').textContent = l ? `${l}/400` : '400 caratteri';
+      $('#cmt-count').classList.toggle('warn', l > 360); $('#cmt-fill').style.width = (l / 4) + '%'; $('#cmt-fill').classList.toggle('warn', l > 360); };
+    ta.addEventListener('input', grow);
+    ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') $('#cmt-form').requestSubmit(); });
     $('#cmt-form').addEventListener('submit', async e => {
       e.preventDefault();
-      const msg = $('#cmt-msg'), btn = $('#cmt-send'), nick = $('#cmt-nick').value.trim();
-      btn.disabled = true; msg.className = 'cm-msg'; msg.textContent = 'Invio…';
-      const res = await window.CM.post({ action: 'comment', round: n, text: ta.value, nick, hp: $('#cmt-hp').value, device: window.CM.device() });
-      btn.disabled = false;
-      if (res.ok) { window.CM.setNick(nick); ta.value = ''; $('#cmt-count').textContent = '0/400'; msg.className = 'cm-msg good'; msg.textContent = 'Grazie! Il tuo commento comparirà appena lo approviamo.'; }
-      else { msg.className = 'cm-msg bad'; msg.textContent = res.message || 'Non sono riuscito a inviare il commento.'; }
+      const msg = $('#cmt-msg'), btn = $('#cmt-send'), nick = who.nick(), text = ta.value.trim();
+      if (!nick) { msg.className = 'cm-msg bad'; msg.textContent = 'Scegli prima un nickname.'; return; }
+      btn.disabled = true; btn.textContent = 'Invio…'; msg.className = 'cm-msg'; msg.textContent = '';
+      const res = await CM.post({ action: 'comment', round: n, text, nick, hp: $('#cmt-hp').value, ms: Date.now() - t0, device: CM.device() });
+      btn.disabled = false; btn.textContent = 'Pubblica il commento';
+      if (res.ok) {
+        CM.setNick(nick); who.refresh(); ta.value = ''; grow();
+        pending.push({ nick, text }); paint();
+        msg.className = 'cm-msg good'; msg.textContent = 'Inviato! Comparirà per tutti appena lo approviamo.';
+      } else { msg.className = 'cm-msg bad'; msg.textContent = (res.message || 'Non sono riuscito a inviare il commento.') + (res.detail ? ` (${res.detail})` : ''); }
     });
   }
 

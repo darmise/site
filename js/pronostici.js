@@ -56,23 +56,24 @@
     }
     card.innerHTML = `${head}<form id="pr-form" autocomplete="off">
       <div class="pr-vs">${team(m.home, m.homeLogo)}${stepper('pr-h', mine ? mine.home : 0)}<span class="pr-x">–</span>${stepper('pr-a', mine ? mine.away : 0)}${team(m.away, m.awayLogo)}</div>
-      <div class="pr-row"><label for="pr-nick">Il tuo nickname</label><input id="pr-nick" maxlength="20" placeholder="es. Ultras Tricarico" value="${esc(CM.nick())}" required>
-        <button type="button" class="pr-link" id="pr-restore">Ho già un codice</button></div>
+      <div id="pr-who" class="pr-who"></div>
       <button class="btn" type="submit" id="pr-send">${mine ? 'Aggiorna il pronostico' : 'Invia il pronostico'}</button>
       <p class="pr-lock muted" id="pr-lock"></p><p class="cm-msg" id="pr-msg" aria-live="polite"></p></form>
       <p class="muted pr-rules">Risultato esatto 3 punti, solo vittoria/pareggio/sconfitta giusti 1 punto.</p>`;
     const lock = () => { const l = start ? left(start - Date.now()) : ''; $('#pr-lock').textContent = start ? (l ? `Chiude tra ${l}, al fischio d'inizio. Fino ad allora puoi cambiarlo.` : '') : ''; if (start && !l) match(m); };
+    const who = CM.who($('#pr-who'), 'Pronostico di');
+    $('#pr-who').addEventListener('cm:profile', () => { profile(); match(m); board(); });
     lock(); clearInterval(timer); timer = setInterval(lock, 30000);
     card.querySelectorAll('.pr-b').forEach(b => b.addEventListener('click', () => { const i = $('#' + b.dataset.for); i.value = clamp(+i.value + +b.dataset.d); }));
-    $('#pr-restore').addEventListener('click', async () => { const n = await CM.restore(); if (n) { $('#pr-nick').value = n; profile(); match(m); board(); } });
     $('#pr-form').addEventListener('submit', async e => {
       e.preventDefault();
-      const msg = $('#pr-msg'), btn = $('#pr-send'), nick = $('#pr-nick').value.trim();
+      const msg = $('#pr-msg'), btn = $('#pr-send'), nick = who.nick();
+      if (!nick) { msg.className = 'cm-msg bad'; msg.textContent = 'Scegli prima un nickname.'; return; }
       btn.disabled = true; msg.className = 'cm-msg'; msg.textContent = 'Invio…';
       const r = await CM.post({ action: 'predict', round: m.round, home: clamp($('#pr-h').value), away: clamp($('#pr-a').value), nick, device: CM.device() });
       btn.disabled = false;
-      if (r.ok) { CM.setNick(nick); msg.className = 'cm-msg good'; msg.textContent = `Pronostico salvato: ${m.home} ${r.mine.home} – ${r.mine.away} ${m.away}.`; btn.textContent = 'Aggiorna il pronostico'; profile(); board(); }
-      else { msg.className = 'cm-msg bad'; msg.textContent = r.message || 'Non sono riuscito a salvare.'; }
+      if (r.ok) { CM.setNick(nick); who.refresh(); msg.className = 'cm-msg good'; msg.textContent = `Pronostico salvato: ${m.home} ${r.mine.home} – ${r.mine.away} ${m.away}.`; btn.textContent = 'Aggiorna il pronostico'; profile(); board(); }
+      else { msg.className = 'cm-msg bad'; msg.textContent = (r.message || 'Non sono riuscito a salvare.') + (r.detail ? ` (${r.detail})` : ''); }
     });
   }
 
@@ -88,12 +89,37 @@
   function profile() {
     const el = $('#pr-me'); if (!el) return;
     const n = CM.nick();
-    el.innerHTML = `<h3>Il tuo profilo</h3><p>${n ? `Nickname: <b>${esc(n)}</b>` : 'Scegli un nickname quando fai il primo pronostico o commento.'}</p>
-      <p class="muted">Il tuo <b>codice personale</b> ti riconosce senza password. Conservalo: se cambi telefono o browser, ti serve per ritrovare nickname e punti.</p>
-      <p><code id="pr-code" class="pr-code">••••••••••••••••••••</code> <button type="button" class="btn alt pr-small" id="pr-show">Mostra</button> <button type="button" class="btn alt pr-small" id="pr-copy">Copia</button> <button type="button" class="btn alt pr-small" id="pr-rest">Ho già un codice</button></p>`;
-    $('#pr-show').addEventListener('click', () => { $('#pr-code').textContent = CM.device(); });
-    $('#pr-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CM.device()); $('#pr-copy').textContent = 'Copiato'; } catch (e) { $('#pr-code').textContent = CM.device(); } });
+    el.innerHTML = `<h3>Il tuo profilo</h3>
+      <div class="pf-top">${CM.avatar(n, 'big')}<div class="pf-id"><b>${n ? esc(n) : 'Ancora nessun nickname'}</b>
+        <span class="muted">${n ? 'Così ti vedono gli altri tifosi' : 'Lo scegli al primo pronostico o commento'}</span></div>
+        ${n ? '<button type="button" class="btn alt pr-small" id="pf-rename">Cambia nickname</button>' : ''}</div>
+      <form class="pf-rename" id="pf-form" hidden><input id="pf-nick" maxlength="20" aria-label="Nuovo nickname" value="${esc(n)}" required><button class="btn pr-small" type="submit">Salva</button><button type="button" class="btn alt pr-small" id="pf-cancel">Annulla</button><p class="cm-msg" id="pf-msg" aria-live="polite"></p></form>
+      <div class="pf-code"><div class="pf-label"><b>Codice personale</b><span class="muted">È la tua chiave: nessuna password. Conservalo per ritrovare nickname e punti se cambi telefono o browser.</span></div>
+        <div class="pf-chip"><code id="pr-code" class="pr-code" aria-label="Codice personale nascosto">••••••••••••••••••••</code>
+          <button type="button" class="pf-ic" id="pr-show" aria-label="Mostra il codice" title="Mostra">👁</button>
+          <button type="button" class="pf-ic" id="pr-copy" aria-label="Copia il codice" title="Copia">⧉</button></div>
+        <p class="pf-note muted" id="pf-note" aria-live="polite"></p></div>
+      <div class="pf-restore"><span>Sei già iscritto su un altro dispositivo?</span><button type="button" class="btn alt pr-small" id="pr-rest">Inserisci il tuo codice</button></div>`;
+    let shown = false;
+    $('#pr-show').addEventListener('click', () => { shown = !shown; $('#pr-code').textContent = shown ? CM.device() : '••••••••••••••••••••'; $('#pr-show').setAttribute('aria-label', shown ? 'Nascondi il codice' : 'Mostra il codice'); $('#pr-show').classList.toggle('on', shown); });
+    $('#pr-copy').addEventListener('click', async () => {
+      const note = $('#pf-note');
+      try { await navigator.clipboard.writeText(CM.device()); note.textContent = 'Codice copiato: incollalo in un posto sicuro.'; }
+      catch (e) { shown = true; $('#pr-code').textContent = CM.device(); note.textContent = 'Non riesco a copiare da solo: seleziona il codice e copialo.'; }
+    });
     $('#pr-rest').addEventListener('click', async () => { if (await CM.restore()) render(); });
+    const rn = $('#pf-rename');
+    if (rn) {
+      const f = $('#pf-form');
+      rn.addEventListener('click', () => { f.hidden = false; rn.hidden = true; $('#pf-nick').focus(); $('#pf-nick').select(); });
+      $('#pf-cancel').addEventListener('click', () => { f.hidden = true; rn.hidden = false; $('#pf-msg').textContent = ''; });
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const msg = $('#pf-msg'), nick = $('#pf-nick').value.trim();
+        msg.className = 'cm-msg'; msg.textContent = 'Salvo…';
+        const r = await CM.post({ action: 'register', nick, device: CM.device() });
+        if (r.ok) { CM.setNick(r.nick); render(); } else { msg.className = 'cm-msg bad'; msg.textContent = r.message || 'Non sono riuscito a cambiarlo.'; }
+      });
+    }
   }
 
   function start() { tabs(); render(); }
