@@ -109,7 +109,42 @@
     } else if (m && m.status === 'played') {
       html += '<p class="empty">Le pagelle di questa partita sono in arrivo. Passa a trovarci dopo il fischio finale!</p>';
     }
+    const canComment = window.CM && window.CM.enabled && m && (list.length || m.status === 'played');   // commenti: solo se la community è attiva
+    if (canComment) html += `<section class="pg-comments" id="pg-comments" data-round="${n}" aria-label="Commenti dei tifosi"><h3>Commenti dei tifosi</h3><p class="muted">Carico i commenti…</p></section>`;
     $('#pg-detail').innerHTML = html;
+    if (canComment) comments(n);
+  }
+
+  /* ---------- commenti dei tifosi (approvati da te nel foglio Community) ---------- */
+  const cdate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
+  async function comments(n) {
+    const box = $('#pg-comments'); if (!box) return;
+    const r = await window.CM.get({ action: 'comments', round: n });
+    const now = $('#pg-comments');
+    if (!now || now.dataset.round !== String(n)) return;           // nel frattempo l'utente ha cambiato giornata
+    const list = r.ok ? r.comments : [];
+    now.innerHTML = `<h3>Commenti dei tifosi</h3>
+      ${r.ok ? (list.length ? `<ul class="cmt-list">${list.map(x => `<li class="cmt-item"><header><b>${esc(x.nick)}</b><span>${esc(cdate(x.date))}</span></header><p>${esc(x.text)}</p></li>`).join('')}</ul>`
+        : '<p class="muted">Nessun commento: scrivi tu il primo!</p>') : '<p class="muted">I commenti non sono disponibili al momento.</p>'}
+      <form class="cmt-form" id="cmt-form" autocomplete="off">
+        <input id="cmt-nick" maxlength="20" placeholder="Il tuo nickname" aria-label="Il tuo nickname" value="${esc(window.CM.nick())}" required>
+        <textarea id="cmt-text" maxlength="400" placeholder="Cosa ne pensi di questa partita?" aria-label="Il tuo commento" required></textarea>
+        <input class="hp" id="cmt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cmt-foot"><span class="cmt-count" id="cmt-count">0/400</span><button class="btn" type="submit" id="cmt-send">Invia il commento</button></div>
+        <p class="cm-msg" id="cmt-msg" aria-live="polite"></p>
+        <p class="muted">Niente link né insulti. I commenti compaiono dopo l'approvazione. <button type="button" class="pr-link" id="cmt-restore">Ho già un codice</button></p>
+      </form>`;
+    const ta = $('#cmt-text'); ta.addEventListener('input', () => { $('#cmt-count').textContent = ta.value.length + '/400'; });
+    $('#cmt-restore').addEventListener('click', async () => { const nk = await window.CM.restore(); if (nk) $('#cmt-nick').value = nk; });
+    $('#cmt-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#cmt-msg'), btn = $('#cmt-send'), nick = $('#cmt-nick').value.trim();
+      btn.disabled = true; msg.className = 'cm-msg'; msg.textContent = 'Invio…';
+      const res = await window.CM.post({ action: 'comment', round: n, text: ta.value, nick, hp: $('#cmt-hp').value, device: window.CM.device() });
+      btn.disabled = false;
+      if (res.ok) { window.CM.setNick(nick); ta.value = ''; $('#cmt-count').textContent = '0/400'; msg.className = 'cm-msg good'; msg.textContent = 'Grazie! Il tuo commento comparirà appena lo approviamo.'; }
+      else { msg.className = 'cm-msg bad'; msg.textContent = res.message || 'Non sono riuscito a inviare il commento.'; }
+    });
   }
 
   // foto che non si carica (link rotto): sparisce senza lasciare un buco

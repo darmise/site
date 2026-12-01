@@ -8,6 +8,7 @@
   "mascot": "Torrex",
   "about": "Siamo un gruppo di tifosi del Football Tricarico che segue la squadra in casa e in trasferta. Questo blog nasce dalla passione per i nostri colori, il rosso e il blu: un punto di ritrovo per chi vive la squadra partita dopo partita.",
   "goal": "Raccontare la stagione con passione e spirito critico, e far sentire ogni tifoso parte del gruppo. Qui trovi:",
+  "community": { "apiUrl": "https://script.google.com/macros/s/AKfycbzisc-HrdRn5YlIJzN3u52YncBmoG1nHz3pJHfdjWi_9eCOpo8jzgMEHswR8Z7rdRuz0A/exec" },
   "goalPoints": [
     {
       "ico": "👥",

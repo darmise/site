@@ -180,3 +180,41 @@ Sotto «Prossima gara» la home mostra la classifica del girone, letta da Tuttoc
 - Indirizzo diverso: in `data/config.json`, dentro `tuttocampo`, aggiungi `"standingsUrl": "https://..."`.
 - Prova a mano da una pagina salvata: `python scripts/update_matches.py --standings-file classifica.html` (stampa le squadre lette e scrive `data/classifica.json`).
 - Se la classifica non viene riconosciuta, i risultati si aggiornano comunque; la pagina ricevuta è salvata in `debug/giornataclassifica.html`.
+
+
+## Pubblicare le pagelle direttamente dal foglio
+Il foglio può avviare da solo l'azione **«Pagelle dal foglio Google»** (non «Aggiorna risultati»), senza aspettare l'orario di GitHub.
+
+**Una volta sola**
+1. Su GitHub: foto profilo > Settings > Developer settings > Personal access tokens > Fine-grained tokens > *Generate new token*. Repository: solo `darmise/site`. Permesso **Actions: Read and write**. Copia il token.
+2. Nel foglio: Estensioni > Apps Script > aggiungi un file `Pubblica.gs` con il contenuto di `foglio/Pubblica.gs` (controlla `GITHUB_REPO` in alto) e sostituisci `Sincronizza.gs` con quello nuovo. Salva e ricarica il foglio.
+3. Menu **Pagelle > Collega a GitHub (una volta sola)** e incolla il token. Resta salvato solo nello script.
+4. Menu **Pagelle > Pubblica automaticamente (ogni 10 minuti)**: da quel momento, se hai modificato Giornate o Pagelle, il foglio avvia l'azione da solo.
+
+**Ogni volta che vuoi pubblicare subito:** menu **Pagelle > Pubblica le pagelle sul sito ora**. Le pagelle sono sul sito in 2-3 minuti: Google aggiorna il foglio pubblicato con qualche minuto di ritardo, e per questo la pubblicazione automatica aspetta un paio di minuti prima di avviare l'azione.
+
+Se il menu risponde con un errore: 401/403 = token scaduto o senza il permesso Actions; 404 = repository o nome del file dell'azione sbagliati.
+
+
+## Community: commenti alle pagelle e pronostici
+Si appoggia a un foglio Google **separato** («Community») con uno script, come per le pagelle. Senza l'indirizzo dello script la community resta spenta e il sito funziona come prima.
+
+**Cosa fa**
+- **Commenti** (in ogni pagina di una giornata, sotto le pagelle): arrivano nella scheda `Commenti` con *Pubblica* vuoto. Sul sito compaiono solo dopo che scrivi `SI`.
+- **Pronostici** (Community > Pronostici): uno per giornata e per tifoso, modificabile fino al fischio d'inizio (l'orario lo legge da `data/matches.json`). Dopo l'inizio si vedono le percentuali dei tifosi. Punti: risultato esatto 3, solo esito giusto 1. La classifica si aggiorna da sola quando il risultato arriva sul sito.
+- **Nickname e codice personale:** niente registrazione. Il tifoso sceglie un nickname; il sito gli assegna un codice personale (salvato nel browser) che lo riconosce. Un nickname è legato al suo codice: nessuno può usare quello di un altro. Per cambiare telefono si inserisce il codice con «Ho già un codice».
+
+**Configurazione, una volta sola**
+1. Crea un nuovo foglio Google chiamato `Community`. Estensioni > Apps Script.
+2. Incolla il contenuto di `community/Community.gs` (controlla `SITO` in alto). In Impostazioni progetto spunta «Mostra il file manifest appsscript.json» e incolla `community/appsscript.json` (fuso Europe/Rome).
+3. Salva, ricarica il foglio e dal menu **Community > Prepara le schede**. Autorizza lo script.
+4. **Distribuisci > Nuova distribuzione > App web**: *Esegui come: Me*, *Chi ha accesso: Chiunque*. Copia l'indirizzo che finisce con `/exec`.
+5. In `data/config.json` aggiungi (o completa) la voce:
+   ```json
+   "community": { "apiUrl": "https://script.google.com/macros/s/XXXX/exec" }
+   ```
+6. Carica su GitHub i file del sito. Se modifichi lo script, fai **Distribuisci > Gestisci distribuzioni > Modifica > Nuova versione**: l'indirizzo resta lo stesso.
+
+**Moderazione:** nella scheda `Commenti` le righe nuove sono gialle. Selezionale e scegli **Community > Approva i commenti selezionati** (o scrivi `SI` in Pubblica). Per nascondere un commento: `NO`. Per ricevere una mail a ogni commento scrivi il tuo indirizzo in `EMAIL_AVVISO`.
+
+**Protezioni:** campo trappola contro i bot, niente link, massimo 400 caratteri, un commento ogni 20 secondi e al massimo 10 ogni 6 ore per dispositivo. I commenti sul sito sono mostrati come testo semplice.

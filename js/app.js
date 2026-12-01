@@ -5,7 +5,8 @@
   const NAV = [
     ['index.html', 'Home', 'home'],
     ['rosa.html', 'Rosa', 'rosa'],
-    ['pagelle.html', 'Pagelle', 'pagelle']
+    ['pagelle.html', 'Pagelle', 'pagelle'],
+    ['community.html', 'Community', 'community']
   ];
   const page = document.body.dataset.page;
 
