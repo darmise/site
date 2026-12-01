@@ -318,7 +318,7 @@
     $('#goal-text').textContent = S.config.goal || '';
     // le voci Pagelle e Rosa portano alla loro pagina (altre voci: campo facoltativo "link" in config.json)
     const last = played()[0];
-    const LINKS = { pagelle: 'pagelle.html' + (last ? '#' + last.id : ''), rosa: 'rosa.html' };
+    const LINKS = { pagelle: 'pagelle.html' + (last ? '#' + last.id : ''), rosa: 'rosa.html', community: 'community.html' };
     $('#goal-list').innerHTML = (S.config.goalPoints || []).map(g => {
       const inner = `<span class="ico">${esc(g.ico)}</span><span><b>${esc(g.t)}</b><br><small class="muted">${esc(g.d)}</small></span>`;
       const href = g.link || LINKS[String(g.t || '').trim().toLowerCase()];
