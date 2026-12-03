@@ -43,6 +43,8 @@
     return { first: parts.length > 1 ? parts[0] : '', last: parts.length > 1 ? parts.slice(1).join(' ') : (parts[0] || '') };
   };
 
+  function extMemory() { try { return JSON.parse(localStorage.getItem('fc-ext') || '{}') || {}; } catch (e) { return {}; } }
+  function saveExt(m) { try { localStorage.setItem('fc-ext', JSON.stringify(m)); } catch (e) { /* ignora */ } }
   function card(p, o) {
     // o: { kind: 'player' | 'staff', roleKey, tag }
     const { first, last } = splitName(p.name);
@@ -51,7 +53,9 @@
     // foto: campo "photo" della scheda, altrimenti il file assets/giocatori/<id>.png, .jpg o .jpeg (assets/staff/<id>.* per lo staff);
     // se non esiste nessuno dei due resta la mascotte
     const base = `assets/${staff ? 'staff' : 'giocatori'}/${p.id}`;
-    const photo = `<img class="pl-img real" src="${esc(p.photo || base + '.png')}" data-alt="${p.photo ? '' : base + '.jpg|' + base + '.jpeg'}" data-ph="${ph}" alt="Foto di ${esc(p.name)}" loading="lazy" width="320" height="400">`;
+    // si ricorda l'estensione che ha funzionato l'ultima volta: niente richieste a vuoto (404) a ogni caricamento
+    const exts = ['png', 'jpg', 'jpeg'], mem = extMemory()[base], missing = !p.photo && mem === 'none' && Date.now() - (extMemory()[base + '#t'] || 0) < 600000, order = mem && mem !== 'none' ? [mem].concat(exts.filter(x => x !== mem)) : exts;
+    const photo = missing ? `<img class="pl-img ph" src="${ph}" alt="" data-failed="1" loading="lazy" width="320" height="400">` : `<img class="pl-img real" src="${esc(p.photo || base + '.' + order[0])}" data-alt="${p.photo ? '' : order.slice(1).map(x => base + '.' + x).join('|')}" data-base="${p.photo ? '' : base}" decoding="async" data-ph="${ph}" alt="Foto di ${esc(p.name)}" loading="lazy" width="320" height="400">`;
     const big = staff ? '<span class="pl-num staff" aria-label="Staff">STAFF</span>' : `<span class="pl-num" aria-label="Numero ${esc(p.number)}">${esc(p.number)}</span>`;
     const stats = staff
       ? stat('🤬', '', `${num(p.bestemmie)}${trend(p.bestemmieChange)}`, NOTE.bestemmie(num(p.bestemmie)))
@@ -60,7 +64,7 @@
           ? stat('🧤', 'Parate', num(p.saves), NOTE.saves(num(p.saves))) + stat('🥅', 'Gol subiti', num(p.conceded), NOTE.conceded(num(p.conceded)))
           : stat('🕳️', 'Tunnel subiti', num(p.tunnels), NOTE.tunnels(num(p.tunnels))) + stat('⚽', 'Gol fatti', num(p.goals), NOTE.goals(num(p.goals))));
     const status = STATUS[p.status] ? `<p class="bk-status st-${esc(p.status)}">${STATUS[p.status]}${p.statusNote ? ' · ' + esc(p.statusNote) : ''}</p>` : '';
-    return `<article class="pl-card has-art${staff ? ' is-staff' : ''}" data-role="${o.roleKey}">
+    return `<article class="pl-card${missing ? '' : ' has-art'}${staff ? ' is-staff' : ''}" data-role="${o.roleKey}">
       <div class="pl-flip" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(p.name)}: tocca per vedere le statistiche">
         <div class="pl-face pl-front">
           <div class="pl-photo">${big}${photo}<span class="pl-tag">${esc(o.tag)}</span></div>
@@ -192,11 +196,13 @@
       const im = e.target;
       if (im.tagName !== 'IMG' || !im.dataset.ph || im.dataset.failed) return;
       if (im.dataset.alt) { const l = im.dataset.alt.split('|'), n = l.shift(); im.dataset.alt = l.join('|'); im.src = n; return; }   // .png non trovato: prova .jpg, poi .jpeg
+      if (im.dataset.base) { const m = extMemory(); m[im.dataset.base] = 'none'; m[im.dataset.base + '#t'] = Date.now(); saveExt(m); }   // niente foto: per 10 minuti non si richiede più
       im.dataset.failed = '1'; im.alt = ''; im.className = 'pl-img ph'; im.closest('.pl-card').classList.remove('has-art'); im.src = im.dataset.ph;
     }, true);
     // scheda già completa di nome (immagine 3:4 con il nome dentro): niente numero, ruolo e nome sopra la foto
     list.addEventListener('load', e => {
       const im = e.target;
+      if (im.tagName === 'IMG' && im.dataset.base && im.classList.contains('real')) { const m = extMemory(), x = (im.getAttribute('src').match(/\.(\w+)$/) || [])[1]; if (x && m[im.dataset.base] !== x) { m[im.dataset.base] = x; saveExt(m); } }
       if (im.tagName === 'IMG' && im.classList.contains('real')) im.closest('.pl-card').classList.add('has-art');
     }, true);
     list.addEventListener('click', e => { const f = e.target.closest('.pl-flip'); if (f) flip(f); });
