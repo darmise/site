@@ -48,10 +48,10 @@
     const { first, last } = splitName(p.name);
     const staff = o.kind === 'staff';
     const ph = staff ? PH_STAFF : PH_PLAYER;
-    // foto: campo "photo" della scheda, altrimenti il file assets/giocatori/<id>.png o .jpg (assets/staff/<id>.* per lo staff);
+    // foto: campo "photo" della scheda, altrimenti il file assets/giocatori/<id>.png, .jpg o .jpeg (assets/staff/<id>.* per lo staff);
     // se non esiste nessuno dei due resta la mascotte
     const base = `assets/${staff ? 'staff' : 'giocatori'}/${p.id}`;
-    const photo = `<img class="pl-img real" src="${esc(p.photo || base + '.png')}" data-alt="${p.photo ? '' : base + '.jpg'}" data-ph="${ph}" alt="Foto di ${esc(p.name)}" loading="lazy" width="320" height="400">`;
+    const photo = `<img class="pl-img real" src="${esc(p.photo || base + '.png')}" data-alt="${p.photo ? '' : base + '.jpg|' + base + '.jpeg'}" data-ph="${ph}" alt="Foto di ${esc(p.name)}" loading="lazy" width="320" height="400">`;
     const big = staff ? '<span class="pl-num staff" aria-label="Staff">STAFF</span>' : `<span class="pl-num" aria-label="Numero ${esc(p.number)}">${esc(p.number)}</span>`;
     const stats = staff
       ? stat('🤬', '', `${num(p.bestemmie)}${trend(p.bestemmieChange)}`, NOTE.bestemmie(num(p.bestemmie)))
@@ -191,7 +191,7 @@
     list.addEventListener('error', e => {
       const im = e.target;
       if (im.tagName !== 'IMG' || !im.dataset.ph || im.dataset.failed) return;
-      if (im.dataset.alt) { const n = im.dataset.alt; im.dataset.alt = ''; im.src = n; return; }   // .png non trovato: prova .jpg
+      if (im.dataset.alt) { const l = im.dataset.alt.split('|'), n = l.shift(); im.dataset.alt = l.join('|'); im.src = n; return; }   // .png non trovato: prova .jpg, poi .jpeg
       im.dataset.failed = '1'; im.alt = ''; im.className = 'pl-img ph'; im.closest('.pl-card').classList.remove('has-art'); im.src = im.dataset.ph;
     }, true);
     // scheda già completa di nome (immagine 3:4 con il nome dentro): niente numero, ruolo e nome sopra la foto
