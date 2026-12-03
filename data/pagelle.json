@@ -484,7 +484,7 @@
         "playerId": "p10",
         "vote": 7,
         "label": "Continuo",
-        "goals": 1,
+        "goals": 2,
         "tunnels": 0,
         "comment": "Ci mette lo zampino anche oggi. Solita partita di applicazione"
       },
@@ -501,7 +501,7 @@
         "vote": 7.5,
         "voteLabel": "7½",
         "label": "Brillante",
-        "saves": 0,
+        "saves": 6,
         "conceded": 3,
         "comment": "MVP. Subisce 3 gol, ma ne evita molti di più. Al suo esordio assoluto, si prende la scena con parate di livello. Mostra anche personalità nel farsi sentire dalla difesa."
       },
