@@ -50,11 +50,11 @@
     const { first, last } = splitName(p.name);
     const staff = o.kind === 'staff';
     const ph = staff ? PH_STAFF : PH_PLAYER;
-    // foto: campo "photo" della scheda, altrimenti il file assets/giocatori/<id>.png, .jpg o .jpeg (assets/staff/<id>.* per lo staff);
+    // foto: campo "photo" della scheda, altrimenti il file assets/giocatori/<id>.webp, .png, .jpg o .jpeg (assets/staff/<id>.* per lo staff);
     // se non esiste nessuno dei due resta la mascotte
     const base = `assets/${staff ? 'staff' : 'giocatori'}/${p.id}`;
     // si ricorda l'estensione che ha funzionato l'ultima volta: niente richieste a vuoto (404) a ogni caricamento
-    const exts = ['png', 'jpg', 'jpeg'], mem = extMemory()[base], missing = !p.photo && mem === 'none' && Date.now() - (extMemory()[base + '#t'] || 0) < 600000, order = mem && mem !== 'none' ? [mem].concat(exts.filter(x => x !== mem)) : exts;
+    const exts = ['webp', 'png', 'jpg', 'jpeg'], mem = extMemory()[base], missing = !p.photo && mem === 'none' && Date.now() - (extMemory()[base + '#t'] || 0) < 600000, order = mem && mem !== 'none' ? [mem].concat(exts.filter(x => x !== mem)) : exts;
     const photo = missing ? `<img class="pl-img ph" src="${ph}" alt="" data-failed="1" loading="lazy" width="320" height="400">` : `<img class="pl-img real" src="${esc(p.photo || base + '.' + order[0])}" data-alt="${p.photo ? '' : order.slice(1).map(x => base + '.' + x).join('|')}" data-base="${p.photo ? '' : base}" decoding="async" data-ph="${ph}" alt="Foto di ${esc(p.name)}" loading="lazy" width="320" height="400">`;
     const big = staff ? '<span class="pl-num staff" aria-label="Staff">STAFF</span>' : `<span class="pl-num" aria-label="Numero ${esc(p.number)}">${esc(p.number)}</span>`;
     const stats = staff

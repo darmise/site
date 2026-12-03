@@ -1,5 +1,5 @@
 /* Community: gioco «Chi è?» — riconosci il giocatore dalla card, su 4 livelli di difficoltà.
-   Funziona solo con file del sito: usa le card in assets/giocatori/<id>.png (o .jpg, .jpeg, o il campo "photo" in players.json).
+   Funziona solo con file del sito: usa le card in assets/giocatori/<id>.webp (o .png, .jpg, .jpeg, o il campo "photo" in players.json).
    Le card hanno il nome scritto dentro: per questo si mostra solo la parte alta (volto), via via meno sfocata. */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
   async function findPhotos(players) {
     const out = await Promise.all(players.map(async p => {
       const base = 'assets/' + (isStaff(p) ? 'staff' : 'giocatori') + '/' + p.id;
-      const cand = p.photo ? [p.photo] : [base + '.png', base + '.jpg', base + '.jpeg'];
+      const cand = p.photo ? [p.photo] : [base + '.webp', base + '.png', base + '.jpg', base + '.jpeg'];
       for (const c of cand) { const im = await loadImg(c); if (im) return { p, img: im }; }
       return null;
     }));
