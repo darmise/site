@@ -647,7 +647,7 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
   .pl-num.staff{font-size:40px;top:14px}
   .pl-name{font-size:20px}
   .pl-info{padding:12px 12px 14px}
-  .pl-tag{right:8px;bottom:8px;font-size:12px}
+  .pl-tag{left:8px;right:auto;bottom:8px;top:auto;max-width:none;max-height:calc(100% - 20px);font-size:12px;padding:11px 4px;writing-mode:vertical-rl;transform:rotate(180deg)}   /* ruolo in verticale, lungo il lato sinistro, in basso */
   .pl-back{padding:10px 9px 9px;gap:5px}
   .pl-card.has-art .pl-back{padding:9px 8px 8px;gap:4px}
   .pl-card.has-art .bk-stats{gap:4px}
@@ -863,8 +863,10 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
 .cm-empty{text-align:center;padding:26px;margin-top:20px}
 .cm-play{max-width:420px;margin:0 auto;padding:18px 0 40px;text-align:center}
 .cm-mode{display:flex;justify-content:center;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
-.cm-mode button{font-family:inherit;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer}
-.cm-mode button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cm-mode button{-webkit-appearance:none;appearance:none;font-family:inherit;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background-color:#fff;color:var(--ink);cursor:pointer;box-shadow:none;transition:background-color .15s,color .15s,border-color .15s}
+.cm-mode button:not(.on):hover,.cm-mode button:not(.on):focus,.cm-mode button:not(.on):active{background-color:#fff;color:var(--ink);border-color:var(--navy)}
+.cm-mode button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cm-mode button.on,.cm-mode button.on:hover,.cm-mode button.on:focus{background-color:var(--navy);border-color:var(--navy);color:#fff}
 .cm-back{font-family:inherit;font-weight:600;font-size:15px;background:none;border:0;padding:6px 0;margin-bottom:6px;color:var(--accent);cursor:pointer}
 .cm-back:hover{text-decoration:underline}
 .cm-bar{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:12px}
