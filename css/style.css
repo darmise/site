@@ -647,7 +647,7 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02e
   .pl-num.staff{font-size:40px;top:14px}
   .pl-name{font-size:20px}
   .pl-info{padding:12px 12px 14px}
-  .pl-tag{left:8px;right:auto;bottom:8px;top:auto;max-width:none;max-height:calc(100% - 20px);font-size:12px;padding:11px 4px;writing-mode:vertical-rl;transform:rotate(180deg)}   /* ruolo in verticale, lungo il lato sinistro, in basso */
+  .pl-tag{left:8px;right:auto;bottom:8px;top:auto;max-width:none;max-height:calc(100% - 20px);font-size:12px;padding:11px 4px;writing-mode:vertical-rl;}   /* ruolo in verticale, lungo il lato sinistro, in basso */
   .pl-back{padding:10px 9px 9px;gap:5px}
   .pl-card.has-art .pl-back{padding:9px 8px 8px;gap:4px}
   .pl-card.has-art .bk-stats{gap:4px}
