@@ -274,7 +274,7 @@
       "vote": 5.75,
       "voteLabel": "6−"
     },
-    "image": "assets/partite/g2.webp"
+    "image": "assets/partite/g2.webp?v=4178cd45"
   },
   "g3": {
     "pagelle": [
@@ -544,6 +544,6 @@
       "vote": 6,
       "comment": "Capisce dal primo istante che la partita avrà poco agonismo e lui ne segue il flusso. Cammina per il campo, fischia pochissimo e si sente pochissimo durante tutto il match. Rigore giusto."
     },
-    "image": "assets/partite/g4.webp"
+    "image": "assets/partite/g4.webp?v=5c1a69a3"
   }
 }
