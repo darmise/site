@@ -583,6 +583,51 @@
         "goals": 0,
         "tunnels": 0,
         "comment": "In difficoltà come tutti, davanti non riesce ad essere efficace."
+      },
+      {
+        "playerId": "p8",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Spaesato",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Anche lui stavolta non riesce ad esprimere la sua energia. Gioca anche meno del solito."
+      },
+      {
+        "playerId": "p10",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Spento",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Da segnalare qualche guizzo e qualche bel dribbling, purtroppo però non riesce a rendere utili alla squadra le sue giocate"
+      },
+      {
+        "playerId": "p6",
+        "vote": 5.5,
+        "voteLabel": "5½",
+        "label": "Volenteroso",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Forse uno dei migliori del Tricarico. Gioca in tutti ruoli, nel finale anche provato come pivot ed è l'unico che mette un po' di consistenza nella prestazione. Combatte fino all'ultimo ed è l'unico ad andare vicino al gol (un palo colpito e tanti tentativi dalla distanza). Ammonito per un fallo a limite dell'area."
+      },
+      {
+        "playerId": "p12",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "saves": 0,
+        "conceded": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p14",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Spento",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Non riesce a mettere la sua qualità a servizio della squadra. Diversi errori tecnici e in fase difensiva soffre l'impatto fisico degli avversari."
       }
     ],
     "title": "Sconfitta pesante per il Tricarico a Venosa, ma risultato troppo severo",
