@@ -545,5 +545,51 @@
       "comment": "Capisce dal primo istante che la partita avrà poco agonismo e lui ne segue il flusso. Cammina per il campo, fischia pochissimo e si sente pochissimo durante tutto il match. Rigore giusto."
     },
     "image": "assets/partite/g4.webp?v=5c1a69a3"
+  },
+  "g5": {
+    "pagelle": [
+      {
+        "playerId": "p1",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Impotente",
+        "saves": 7,
+        "conceded": 8,
+        "comment": "Non merita una valutazione troppo negativa perché nel complesso ha fatto una buona partita, facendo diverse partite importanti ed evitando un passivo ancora più importante. Il risultato però ci impone di essere severi. Da annotare che potrebbe farsi sentire un po' di più dando indicazioni alla squadra."
+      },
+      {
+        "playerId": "p3",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p4",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Spaesato",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Il voto per tutti i calciatori sarà fortemente influenzato dal risultato. Lui si fa trasportare dagli eventi. Non troppo da segnalare dalla sua prestazione, se non la buona applicazione nella parte iniziale del match"
+      },
+      {
+        "playerId": "p13",
+        "vote": 5.25,
+        "voteLabel": "5+",
+        "label": "Opaco",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "In difficoltà come tutti, davanti non riesce ad essere efficace."
+      }
+    ],
+    "title": "Sconfitta pesante per il Tricarico a Venosa, ma risultato troppo severo",
+    "report": "Finisce con una pesante sconfitta per 8-0 la sfida in terra neutrale tra Lavello e Football Tricarico, al termine di una gara a due facce.\n​Il Tricarico si presenta al neutrale di Venosa in piena emergenza, con tutti i pivot assenti (Dabraio, Vinciguerra e Luciano Novellino). Il piano gara per mister Novellino è così forzato, senza un punto di riferimento centrale a cui appoggiarsi in attacco. Nonostante questo, i ragazzi scendono in campo con la mentalità giusta e il primo tempo resta in equilibrio: il Lavello passa su un gol rocambolesco, raddoppia su un rigore onestamente dubbio e trova subito il 3-0 tra confusione e nervosismo.\n​Anche la ripresa inizia in equilibrio, ma dopo il 4-0 la partita si chiude: i tricaricesi mollano fisicamente e mentalmente. Nel complesso sconfitta meritata contro un Lavello al momento superiore, ma con un risultato bugiardo e troppo severo.",
+    "referee": {
+      "vote": 5,
+      "comment": "Voto 5: Gara che scivola via di mano proprio quando servirebbe polso. Fatica a leggere l'intensità dei contatti — a tratti troppo fiscale, in altri casi permissivo — e lascia spazio alle sceneggiate e alle urla del Lavello ad ogni caduta. Dopo l'episodio del rigore gli animi si scaldano senza che i cartellini arrivino al momento giusto; il 4-0 poi toglie tensione e gli spiana la strada nel finale senza storia."
+    }
   }
 }
