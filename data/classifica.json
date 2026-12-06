@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T12:44",
-  "round": 4,
+  "updated": "2026-12-06T22:34",
+  "round": 5,
   "rows": [
     {
       "pos": 1,
@@ -16,18 +16,6 @@
     },
     {
       "pos": 2,
-      "team": "Sporting Abriola",
-      "pts": 13,
-      "played": 5,
-      "w": 4,
-      "d": 1,
-      "l": 0,
-      "gf": 20,
-      "ga": 9,
-      "logo": ""
-    },
-    {
-      "pos": 3,
       "team": "FC Banzi",
       "pts": 13,
       "played": 5,
@@ -39,15 +27,27 @@
       "logo": ""
     },
     {
-      "pos": 4,
+      "pos": 3,
       "team": "Futsal San Fele",
-      "pts": 10,
-      "played": 4,
-      "w": 3,
+      "pts": 13,
+      "played": 5,
+      "w": 4,
+      "d": 1,
+      "l": 0,
+      "gf": 22,
+      "ga": 11,
+      "logo": ""
+    },
+    {
+      "pos": 4,
+      "team": "Sporting Abriola",
+      "pts": 13,
+      "played": 5,
+      "w": 4,
       "d": 1,
       "l": 0,
       "gf": 20,
-      "ga": 10,
+      "ga": 9,
       "logo": ""
     },
     {
@@ -102,12 +102,12 @@
       "pos": 9,
       "team": "Muro Wolves",
       "pts": 4,
-      "played": 4,
+      "played": 5,
       "w": 1,
       "d": 1,
-      "l": 2,
-      "gf": 17,
-      "ga": 14,
+      "l": 3,
+      "gf": 18,
+      "ga": 16,
       "logo": ""
     },
     {
