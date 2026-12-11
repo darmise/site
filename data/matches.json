@@ -79,10 +79,10 @@
     "awayId": "1334806",
     "homeLogo": "https://b2-content.tuttocampo.it/Teams/80/1334810.png?v=1",
     "awayLogo": "https://b2-content.tuttocampo.it/Teams/80/1334806.png?v=1",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "scheduled",
-    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/5.6"
+    "homeScore": 8,
+    "awayScore": 0,
+    "status": "played",
+    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/5.6/sporting-lavello-football-tricarico"
   },
   {
     "id": "g6",
@@ -99,6 +99,23 @@
     "homeScore": null,
     "awayScore": null,
     "status": "scheduled",
-    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/6.4"
+    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/6.4/football-tricarico-atletico-ruoti"
+  },
+  {
+    "id": "g7",
+    "round": 7,
+    "date": "2026-12-19T18:00",
+    "timeKnown": true,
+    "competition": "Serie D Calcio a 5",
+    "home": "Football Tricarico",
+    "away": "Montepeloso",
+    "homeId": "1334806",
+    "awayId": "1334805",
+    "homeLogo": "https://b2-content.tuttocampo.it/Teams/80/1334806.png?v=1",
+    "awayLogo": "https://b2-content.tuttocampo.it/Teams/80/1334805.png?v=3",
+    "homeScore": null,
+    "awayScore": null,
+    "status": "scheduled",
+    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/7.2/football-tricarico-montepeloso"
   }
 ]
