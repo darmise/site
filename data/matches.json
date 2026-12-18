@@ -117,5 +117,22 @@
     "awayScore": null,
     "status": "scheduled",
     "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/7.2/football-tricarico-montepeloso"
+  },
+  {
+    "id": "g8",
+    "round": 8,
+    "date": "2027-01-10T18:00",
+    "timeKnown": true,
+    "competition": "Serie D Calcio a 5",
+    "home": "Muro Wolves",
+    "away": "Football Tricarico",
+    "homeId": "1150380",
+    "awayId": "1334806",
+    "homeLogo": "https://b2-content.tuttocampo.it/Teams/80/1150380.png?v=5",
+    "awayLogo": "https://b2-content.tuttocampo.it/Teams/80/1334806.png?v=1",
+    "homeScore": null,
+    "awayScore": null,
+    "status": "scheduled",
+    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/8.5/muro-wolves-football-tricarico"
   }
 ]

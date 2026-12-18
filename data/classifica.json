@@ -1,9 +1,21 @@
 {
-  "updated": "2026-12-12T20:07",
-  "round": 5,
+  "updated": "2026-12-18T19:47",
+  "round": 6,
   "rows": [
     {
       "pos": 1,
+      "team": "Sporting Lavello",
+      "pts": 16,
+      "played": 6,
+      "w": 5,
+      "d": 1,
+      "l": 0,
+      "gf": 45,
+      "ga": 11,
+      "logo": ""
+    },
+    {
+      "pos": 2,
       "team": "FC Banzi",
       "pts": 16,
       "played": 6,
@@ -15,19 +27,19 @@
       "logo": ""
     },
     {
-      "pos": 2,
-      "team": "Sporting Lavello",
+      "pos": 3,
+      "team": "Futsal San Fele",
       "pts": 13,
-      "played": 5,
+      "played": 6,
       "w": 4,
       "d": 1,
-      "l": 0,
-      "gf": 40,
-      "ga": 7,
+      "l": 1,
+      "gf": 24,
+      "ga": 14,
       "logo": ""
     },
     {
-      "pos": 3,
+      "pos": 4,
       "team": "Sporting Abriola",
       "pts": 13,
       "played": 6,
@@ -39,19 +51,19 @@
       "logo": ""
     },
     {
-      "pos": 4,
-      "team": "Futsal San Fele",
-      "pts": 13,
-      "played": 5,
-      "w": 4,
+      "pos": 5,
+      "team": "Boys Valleverde Academy",
+      "pts": 10,
+      "played": 6,
+      "w": 3,
       "d": 1,
-      "l": 0,
-      "gf": 22,
-      "ga": 11,
+      "l": 2,
+      "gf": 18,
+      "ga": 24,
       "logo": ""
     },
     {
-      "pos": 5,
+      "pos": 6,
       "team": "Potenza Sport Club 1919",
       "pts": 9,
       "played": 6,
@@ -63,7 +75,7 @@
       "logo": ""
     },
     {
-      "pos": 6,
+      "pos": 7,
       "team": "Atletico Ruoti",
       "pts": 8,
       "played": 6,
@@ -75,7 +87,7 @@
       "logo": ""
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Football Tricarico",
       "pts": 7,
       "played": 6,
@@ -87,27 +99,15 @@
       "logo": ""
     },
     {
-      "pos": 8,
-      "team": "Boys Valleverde Academy",
-      "pts": 7,
-      "played": 5,
-      "w": 2,
-      "d": 1,
-      "l": 2,
-      "gf": 15,
-      "ga": 22,
-      "logo": ""
-    },
-    {
       "pos": 9,
       "team": "Muro Wolves",
       "pts": 4,
-      "played": 5,
+      "played": 6,
       "w": 1,
       "d": 1,
-      "l": 3,
-      "gf": 18,
-      "ga": 16,
+      "l": 4,
+      "gf": 22,
+      "ga": 21,
       "logo": ""
     },
     {
