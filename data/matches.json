@@ -113,9 +113,9 @@
     "awayId": "1334805",
     "homeLogo": "https://b2-content.tuttocampo.it/Teams/80/1334806.png?v=1",
     "awayLogo": "https://b2-content.tuttocampo.it/Teams/80/1334805.png?v=3",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "scheduled",
+    "homeScore": 7,
+    "awayScore": 4,
+    "status": "played",
     "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/7.2/football-tricarico-montepeloso"
   },
   {
