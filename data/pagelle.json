@@ -773,5 +773,24 @@
       "voteLabel": "7+",
       "comment": "L'arbitra si fa rispettare durante tutto il corso della partita. Promossa"
     }
+  },
+  "g7": {
+    "pagelle": [
+      {
+        "playerId": "p1",
+        "vote": 7,
+        "label": "Continuo",
+        "saves": 10,
+        "conceded": 4,
+        "comment": "Subisce 4 gol, ma ne evita molti di più. Sicuro e preciso. Sui gol incolpevole, se non per il fatto che si lascia trasportare come tutta la squadra dagli eventi. Diverse parate in ottimo stile. Bravo anche nel gioco con i piedi"
+      }
+    ],
+    "title": "Bella vittoria del Tricarico. Rischia nel finale ma vittoria meritata nel complesso",
+    "report": "Il Football Tricarico si dimostra superiore degli avversari nel corso di quasi tutta la partita. Praticamente sempre in vantaggio ed in controllo. Tuttavia rischia tanto nel finale, subendo 3 gol troppo facilmente. Bravo Novellino a rimettere le cose a posto e chiudere la partita",
+    "referee": {
+      "vote": 5.25,
+      "voteLabel": "5+",
+      "comment": "Stessa arbitra della partita con il Ruoti, stavolta però gestisce peggio alcuni eventi e si lascia trasportare dal nervosismo dei calciatori del Montepeloso. Manca qualche ammonizione e qualche fischio"
+    }
   }
 }
