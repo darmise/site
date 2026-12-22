@@ -680,6 +680,65 @@
         "goals": 0,
         "tunnels": 0,
         "comment": "Prestazione ordinata. Peccato per la buona occasione sprecata davanti al portiere avversario"
+      },
+      {
+        "playerId": "p13",
+        "vote": 6,
+        "label": "Ordinaria amministrazione",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Partita giusta da parte di Amato. Ci aspettiamo qualche guizzo in più da lui. Ma ci mette tanta applicazione e concentrazione"
+      },
+      {
+        "playerId": "p17",
+        "vote": 6,
+        "label": "Esordiente",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Esordio stagionale per Caputo. Da apprezzare l'impegno e l'applicazione. Lo aspettiamo quando la condizione fisica crescerà"
+      },
+      {
+        "playerId": "p8",
+        "vote": 5.5,
+        "voteLabel": "5½",
+        "label": "Fumoso",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Partita nervosa. Cerca troppo spesso la giocata in solitaria, ma si intestardisce spesso. Non riesce ad essere decisivo stavolta"
+      },
+      {
+        "playerId": "p10",
+        "vote": 5.75,
+        "voteLabel": "6−",
+        "label": "Spento",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Anche lui, come Trabace, prova a risolverla da solo ma sbaglia spesso scelte, non servendo più volte i compagni meglio posizionati. Tanto impegno, ma non riesce ad essere utile alla squadra"
+      },
+      {
+        "playerId": "p6",
+        "vote": 6.25,
+        "voteLabel": "6+",
+        "label": "Garra",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Anche nelle giornate meno brillanti, lui la prestazione la porta sempre a casa, mettendoci grinta e cazzimma."
+      },
+      {
+        "playerId": "p14",
+        "vote": 6,
+        "label": "Sufficiente",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Partita da 6, senza infamia e senza lode. Partecipa alle manovre offensive e si fa trovare pronto anche nelle coperture"
+      },
+      {
+        "playerId": "p15",
+        "vote": 6,
+        "label": "Grintoso",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Ogni volta che entra in campo, mette grinta e voglia. La squadra se ne accorge. Oggi meno impattante, ma sicuramente utile alla causa"
       }
     ],
     "title": "1-1 in campo neutro a Grassano. Pareggio giusto, partita combattuta",
