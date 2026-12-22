@@ -783,6 +783,58 @@
         "saves": 10,
         "conceded": 4,
         "comment": "Subisce 4 gol, ma ne evita molti di più. Sicuro e preciso. Sui gol incolpevole, se non per il fatto che si lascia trasportare come tutta la squadra dagli eventi. Diverse parate in ottimo stile. Bravo anche nel gioco con i piedi"
+      },
+      {
+        "playerId": "p3",
+        "vote": 6,
+        "label": "Impreciso",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Meno preciso del solito in fase di costruzione. Molto meglio in fase difensiva. Bravo nella pressione costante al pivot avversario. Esce per infortunio, non riesce a dare una mano nel finale concitato e si vede."
+      },
+      {
+        "playerId": "p4",
+        "vote": 6.5,
+        "voteLabel": "6½",
+        "label": "In crescita",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "Gol facile, ma importante. Ha anche altre occasioni. Si esalta nel momento di dominio del Tricarico. Crolla un po' nel finale, come quasi tutti. Nel complesso buona prestazione"
+      },
+      {
+        "playerId": "p13",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p17",
+        "vote": null,
+        "voteLabel": "s.v.",
+        "label": "",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": ""
+      },
+      {
+        "playerId": "p8",
+        "vote": 6.5,
+        "voteLabel": "6½",
+        "label": "Sul pezzo",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "Entra anche lui sul tabellino, facendosi trovare pronto su invito delizioso di Dabraio. Meno brillante di altre occasioni, ma fa una partita ordinata e di sostanza"
+      },
+      {
+        "playerId": "p10",
+        "vote": 8,
+        "label": "Devastante",
+        "goals": 3,
+        "tunnels": 0,
+        "comment": "Tripletta e pallone portato a casa. MVP assoluto, soprattutto per il peso dei gol arrivati nel finale. Proprio nel momento migliore degli avversari, spegne ogni velleità, facendo due gol bellissimi, uno dopo l'altro con dei tiri da posizione defilata. Leader tecnico"
       }
     ],
     "title": "Bella vittoria del Tricarico. Rischia nel finale ma vittoria meritata nel complesso",
