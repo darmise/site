@@ -739,6 +739,31 @@
         "goals": 0,
         "tunnels": 0,
         "comment": "Ogni volta che entra in campo, mette grinta e voglia. La squadra se ne accorge. Oggi meno impattante, ma sicuramente utile alla causa"
+      },
+      {
+        "playerId": "p5",
+        "vote": 7.5,
+        "voteLabel": "7½",
+        "label": "Velenoso",
+        "goals": 1,
+        "tunnels": 0,
+        "comment": "MVP di giornata e non solo per il bel gol segnato. Da la carica alla sua squadra, mette la sua esperienza al servizio dei compagni e si rende più volte pericoloso. Esemplare anche a livello difensivo. Leader"
+      },
+      {
+        "playerId": "p9",
+        "vote": 5.75,
+        "voteLabel": "6−",
+        "label": "Opaco",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "In una partita equilibrata come questa, ci aspettiamo che la sua qualità e la sua esperienza facciano la differenza ma oggi non è in gran forma. Niente da recriminare sull'impegno profuso alla causa"
+      },
+      {
+        "playerId": "s1",
+        "vote": 6.25,
+        "voteLabel": "6+",
+        "label": "Indomabile",
+        "comment": "Ci prova in tutti modi a trasmettere la sua energia ai suoi calciatori ed in qualche modo ci riesce perché i suoi corrono tanto e non mollano una palla. Manca qualcosa lì davanti, ma la sostanza c'è"
       }
     ],
     "title": "1-1 in campo neutro a Grassano. Pareggio giusto, partita combattuta",
