@@ -652,5 +652,42 @@
       "vote": 5,
       "comment": "Voto 5: Gara che scivola via di mano proprio quando servirebbe polso. Fatica a leggere l'intensità dei contatti — a tratti troppo fiscale, in altri casi permissivo — e lascia spazio alle sceneggiate e alle urla del Lavello ad ogni caduta. Dopo l'episodio del rigore gli animi si scaldano senza che i cartellini arrivino al momento giusto; il 4-0 poi toglie tensione e gli spiana la strada nel finale senza storia."
     }
+  },
+  "g6": {
+    "pagelle": [
+      {
+        "playerId": "p1",
+        "vote": 7,
+        "label": "Saracinesca",
+        "saves": 8,
+        "conceded": 1,
+        "comment": "Forse superato solo da Novellino e dal portiere avversario (che viene chiamato in causa più volte) come migliore in campo. Però una prestazione assolutamente di ottimo livello. Da sicurezza alla squadra con i suoi interventi. Sul gol subito, incolpevole"
+      },
+      {
+        "playerId": "p3",
+        "vote": 6.5,
+        "voteLabel": "6½",
+        "label": "Professore",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Oggi fa valere la sua esperienza e sapienza tattica. Ordina in campo i suoi e si fa sentire"
+      },
+      {
+        "playerId": "p4",
+        "vote": 5.75,
+        "voteLabel": "6−",
+        "label": "Sprecone",
+        "goals": 0,
+        "tunnels": 0,
+        "comment": "Prestazione ordinata. Peccato per la buona occasione sprecata davanti al portiere avversario"
+      }
+    ],
+    "title": "1-1 in campo neutro a Grassano. Pareggio giusto, partita combattuta",
+    "report": "Partita equilibrata, con diverse occasioni e con i portieri protagonisti di ottime prestazioni. Pareggio tutto sommato giusto, vista la gara combattuta e ben giocata da entrambe le squadre",
+    "referee": {
+      "vote": 7.25,
+      "voteLabel": "7+",
+      "comment": "L'arbitra si fa rispettare durante tutto il corso della partita. Promossa"
+    }
   }
 }
