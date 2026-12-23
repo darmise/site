@@ -134,5 +134,22 @@
     "awayScore": null,
     "status": "scheduled",
     "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/8.5/muro-wolves-football-tricarico"
+  },
+  {
+    "id": "g9",
+    "round": 9,
+    "date": "2027-01-16T18:00",
+    "timeKnown": true,
+    "competition": "Serie D Calcio a 5",
+    "home": "Football Tricarico",
+    "away": "Doria Lagopesole 1951",
+    "homeId": "1334806",
+    "awayId": "1334809",
+    "homeLogo": "https://b2-content.tuttocampo.it/Teams/80/1334806.png?v=1",
+    "awayLogo": "https://b2-content.tuttocampo.it/Teams/80/1334809.png?v=1",
+    "homeScore": null,
+    "awayScore": null,
+    "status": "scheduled",
+    "url": "https://www.tuttocampo.it/Basilicata/CalcioA5Dilettanti/GironeBPotenza/Partita/9.3/football-tricarico-doria-lagopesole-1951"
   }
 ]

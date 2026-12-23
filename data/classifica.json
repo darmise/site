@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20T21:13",
-  "round": 6,
+  "updated": "2026-12-23T12:19",
+  "round": 7,
   "rows": [
     {
       "pos": 1,
@@ -28,6 +28,18 @@
     },
     {
       "pos": 3,
+      "team": "Futsal San Fele",
+      "pts": 16,
+      "played": 7,
+      "w": 5,
+      "d": 1,
+      "l": 1,
+      "gf": 29,
+      "ga": 18,
+      "logo": ""
+    },
+    {
+      "pos": 4,
       "team": "Sporting Abriola",
       "pts": 16,
       "played": 7,
@@ -39,7 +51,7 @@
       "logo": ""
     },
     {
-      "pos": 4,
+      "pos": 5,
       "team": "Boys Valleverde Academy",
       "pts": 13,
       "played": 7,
@@ -48,18 +60,6 @@
       "l": 2,
       "gf": 22,
       "ga": 26,
-      "logo": ""
-    },
-    {
-      "pos": 5,
-      "team": "Futsal San Fele",
-      "pts": 13,
-      "played": 6,
-      "w": 4,
-      "d": 1,
-      "l": 1,
-      "gf": 24,
-      "ga": 14,
       "logo": ""
     },
     {
@@ -138,12 +138,12 @@
       "pos": 12,
       "team": "Nova Castelgrande",
       "pts": 1,
-      "played": 6,
+      "played": 7,
       "w": 0,
       "d": 1,
-      "l": 5,
-      "gf": 17,
-      "ga": 63,
+      "l": 6,
+      "gf": 21,
+      "ga": 68,
       "logo": ""
     }
   ]
